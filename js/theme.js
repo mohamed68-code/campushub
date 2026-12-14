@@ -17,12 +17,9 @@
     try { localStorage.setItem(KEY, value); } catch (e) { /* storage may be blocked */ }
   }
 
+  // CampusHub opens in the dark theme the design was built around; the visitor's
+  // own choice is always remembered and wins on the next visit.
   function systemTheme() {
-    try {
-      if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
-        return 'light';
-      }
-    } catch (e) { /* ignore */ }
     return 'dark';
   }
 
