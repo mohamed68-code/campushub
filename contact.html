@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact & Registration — CampusHub</title>
+  <meta name="description" content="Register for CampusHub: a fully validated bilingual registration form with JavaScript validation, plus contact details and office hours.">
+  <meta name="author" content="Mohamed Esam, Nouredin Negm, Mahmoud Eldamaty, Mohamed Reda">
+  <meta name="theme-color" content="#08090D">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Contact & Registration — CampusHub">
+  <meta property="og:description" content="Register for CampusHub: a fully validated bilingual registration form with JavaScript validation, plus contact details and office hours.">
+  <meta property="og:image" content="images/og-cover.svg">
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/contact.css">
+
+  <!-- theme.js and language.js run before the page paints so the stored theme and language never flash -->
+  <script src="js/theme.js"></script>
+  <script src="js/language.js"></script>
+</head>
+<body data-page="contact">
+  <div class="aurora" aria-hidden="true"></div>
+  <div class="grid-lines" aria-hidden="true"></div>
+  <canvas id="particles" aria-hidden="true"></canvas>
+
+  <div class="page-shell">
+    <header class="site-header">
+      <nav class="nav container" aria-label="Main navigation">
+        <a class="brand" href="index.html">
+          <img src="images/logo.svg" alt="CampusHub logo">
+          <span>CampusHub<small data-i18n="brand.tagline">Student Portal</small></span>
+        </a>
+
+        <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+          <li><a href="departments.html" data-i18n="nav.departments">Departments</a></li>
+          <li><a href="courses.html" data-i18n="nav.courses">Courses</a></li>
+          <li><a href="schedule.html" data-i18n="nav.schedule">Schedule</a></li>
+          <li><a href="student-life.html" data-i18n="nav.life">Student Life</a></li>
+          <li><a href="dashboard.html" data-i18n="nav.dashboard">Dashboard</a></li>
+          <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <button class="icon-btn" id="langToggle" type="button" aria-label="Switch language" data-tip="AR / EN">AR</button>
+          <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch theme" data-tip="Dark / Light">☾</button>
+          <a class="btn btn-sm nav-cta" href="dashboard.html" data-i18n="nav.myDashboard">My Dashboard</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <!-- ============================== PAGE HEAD ============================= -->
+      <section class="page-head">
+        <div class="container">
+          <nav class="crumbs" aria-label="Breadcrumb">
+            <a href="index.html" data-i18n="nav.home">Home</a>
+            <span aria-hidden="true">/</span>
+            <span data-i18n="nav.contact">Contact</span>
+          </nav>
+          <span class="eyebrow" data-i18n="contact.eyebrow">Registration &amp; contact</span>
+          <h1 data-i18n="contact.title">Create your student profile</h1>
+          <p data-i18n="contact.intro">Fill the form and your registration is validated on the spot — every field below is checked by JavaScript as well as by the browser. Nothing is sent to a server; this is a front-end project, so the confirmation is stored on this device only.</p>
+        </div>
+      </section>
+
+      <!-- ============================== CONTACT ============================== -->
+      <section class="section tight">
+        <div class="container contact-layout">
+          <!-- ------------------------------ Form ------------------------------ -->
+          <div class="panel contact-form-panel">
+            <div class="panel-head">
+              <h2 data-i18n="contact.formTitle">Registration form</h2>
+              <span class="badge" data-i18n="contact.requiredNote">* required</span>
+            </div>
+
+            <form class="form panel-body" id="registrationForm" novalidate>
+              <fieldset class="form-section">
+                <legend data-i18n="contact.sectionPersonal">1. Personal details</legend>
+
+                <div class="form-grid">
+                  <div class="field">
+                    <label class="label" for="fullName"><span data-i18n="contact.fullName">Full name</span> <span class="req" aria-hidden="true">*</span></label>
+                    <input class="input" type="text" id="fullName" name="fullName" placeholder="Mohamed Esam" data-i18n-placeholder="contact.fullNamePh" autocomplete="name" required minlength="3" maxlength="60" aria-describedby="fullNameError">
+                    <span class="error" id="fullNameError" role="alert"></span>
+                  </div>
+
+                  <div class="field">
+                    <label class="label" for="email"><span data-i18n="contact.email">University email</span> <span class="req" aria-hidden="true">*</span></label>
+                    <input class="input" type="email" id="email" name="email" placeholder="you@university.edu" data-i18n-placeholder="contact.emailPh" autocomplete="email" required aria-describedby="emailError">
+                    <span class="error" id="emailError" role="alert"></span>
+                  </div>
+
+                  <div class="field">
+                    <label class="label" for="password"><span data-i18n="contact.password">Password</span> <span class="req" aria-hidden="true">*</span></label>
+                    <div class="input-with-action">
+                      <input class="input" type="password" id="password" name="password" placeholder="At least 8 characters" data-i18n-placeholder="contact.passwordPh" autocomplete="new-password" required minlength="8" aria-describedby="passwordError passwordHint">
+                      <button class="peek" type="button" id="togglePassword" aria-label="Show password" data-i18n-aria-label="contact.showPassword">👁</button>
+                    </div>
+                    <span class="hint" id="passwordHint" data-i18n="contact.passwordHint">Use 8+ characters with at least one number.</span>
+                    <span class="error" id="passwordError" role="alert"></span>
+                  </div>
+
+                  <div class="field">
+                    <label class="label" for="studentId"><span data-i18n="contact.studentId">Student ID (if you have one)</span></label>
+                    <input class="input" type="text" id="studentId" name="studentId" placeholder="2023-CS-0417" autocomplete="off" pattern="[0-9]{4}-[A-Za-z]{2}-[0-9]{4}" aria-describedby="studentIdError studentIdHint">
+                    <span class="hint" id="studentIdHint" data-i18n="contact.studentIdHint">Format: 2023-CS-0417. Leave empty for a new student.</span>
+                    <span class="error" id="studentIdError" role="alert"></span>
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset class="form-section">
+                <legend data-i18n="contact.sectionAcademic">2. Academic details</legend>
+
+                <div class="form-grid">
+                  <div class="field">
+                    <label class="label" for="department"><span data-i18n="contact.department">Department</span> <span class="req" aria-hidden="true">*</span></label>
+                    <select class="select" id="department" name="department" required aria-describedby="departmentError">
+                      <option value="" data-i18n="contact.chooseOne">Choose a department…</option>
+                      <option value="cs" data-i18n="dept.csName">Computer Science</option>
+                      <option value="it" data-i18n="dept.itName">Information Technology</option>
+                      <option value="eng" data-i18n="dept.engName">Engineering</option>
+                      <option value="biz" data-i18n="dept.bizName">Business Administration</option>
+                    </select>
+                    <span class="error" id="departmentError" role="alert"></span>
+                  </div>
+
+                  <div class="field">
+                    <label class="label" for="level"><span data-i18n="contact.level">Level</span> <span class="req" aria-hidden="true">*</span></label>
+                    <select class="select" id="level" name="level" required aria-describedby="levelError">
+                      <option value="" data-i18n="contact.chooseOne">Choose a department…</option>
+                      <option value="1" data-i18n="contact.level1">Level 1 (first year)</option>
+                      <option value="2" data-i18n="contact.level2">Level 2</option>
+                      <option value="3" data-i18n="contact.level3">Level 3</option>
+                      <option value="4" data-i18n="contact.level4">Level 4 (final year)</option>
+                    </select>
+                    <span class="error" id="levelError" role="alert"></span>
+                  </div>
+
+                  <div class="field full">
+                    <span class="label" data-i18n="contact.studyMode">Study mode <span class="req">*</span></span>
+                    <div class="radio-row" role="radiogroup" aria-describedby="studyModeError">
+                      <label class="radio-item"><input type="radio" name="studyMode" value="campus" required><span data-i18n="contact.modeCampus">On campus</span></label>
+                      <label class="radio-item"><input type="radio" name="studyMode" value="online"><span data-i18n="contact.modeOnline">Online</span></label>
+                      <label class="radio-item"><input type="radio" name="studyMode" value="hybrid"><span data-i18n="contact.modeHybrid">Hybrid</span></label>
+                    </div>
+                    <span class="error" id="studyModeError" role="alert"></span>
+                  </div>
+
+                  <div class="field full">
+                    <span class="label" data-i18n="contact.interests">Interests <span class="req">*</span></span>
+                    <div class="check-row">
+                      <label class="check-item"><input type="checkbox" name="interests" value="ai"><span data-i18n="contact.intAi">Artificial intelligence</span></label>
+                      <label class="check-item"><input type="checkbox" name="interests" value="web"><span data-i18n="contact.intWeb">Web development</span></label>
+                      <label class="check-item"><input type="checkbox" name="interests" value="networks"><span data-i18n="contact.intNet">Networks &amp; security</span></label>
+                      <label class="check-item"><input type="checkbox" name="interests" value="business"><span data-i18n="contact.intBiz">Business &amp; startups</span></label>
+                    </div>
+                    <span class="hint" data-i18n="contact.interestsHint">Choose at least one.</span>
+                    <span class="error" id="interestsError" role="alert"></span>
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset class="form-section">
+                <legend data-i18n="contact.sectionMessage">3. Your message</legend>
+
+                <div class="field">
+                  <label class="label" for="message"><span data-i18n="contact.message">Message</span> <span class="req" aria-hidden="true">*</span></label>
+                  <textarea class="textarea" id="message" name="message" rows="5" required minlength="20" maxlength="600" placeholder="Tell us what you would like to study, or ask a question about registration…" data-i18n-placeholder="contact.messagePh" aria-describedby="messageError messageCount"></textarea>
+                  <div class="spread">
+                    <span class="error" id="messageError" role="alert"></span>
+                    <span class="hint" id="messageCount">0 / 600</span>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label class="check-item terms">
+                    <input type="checkbox" id="terms" name="terms" required aria-describedby="termsError">
+                    <span><span data-i18n="contact.terms">I agree to the student code of conduct and the privacy notice.</span> <span class="req" aria-hidden="true">*</span></span>
+                  </label>
+                  <span class="error" id="termsError" role="alert"></span>
+                </div>
+              </fieldset>
+
+              <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+
+              <div class="form-actions">
+                <button class="btn" type="submit" data-i18n="contact.submit">Create my profile</button>
+                <button class="btn btn-ghost" type="reset" data-i18n="contact.reset">Clear form</button>
+                <span class="hint" data-i18n="contact.demoNote">Demo form — no data leaves your browser.</span>
+              </div>
+            </form>
+          </div>
+
+          <!-- ------------------------------ Aside ---------------------------- -->
+          <aside class="contact-aside">
+            <div class="card info-card">
+              <span class="ic-icon" aria-hidden="true">📍</span>
+              <b data-i18n="contact.addressTitle">Campus address</b>
+              <p data-i18n="contact.address">Sinai University, Arish branch — El Arish, North Sinai, Egypt.</p>
+              <a class="link-inline small" href="https://www.google.com/maps/search/Sinai+University+Arish" target="_blank" rel="noopener noreferrer" data-i18n="contact.openMaps">Open in Google Maps</a>
+            </div>
+
+            <div class="card info-card">
+              <span class="ic-icon" aria-hidden="true">✉️</span>
+              <b data-i18n="contact.emailTitle">Email</b>
+              <p><a class="link-inline" href="mailto:eng.mohamedsalama68@gmail.com">eng.mohamedsalama68@gmail.com</a></p>
+              <p class="hint" data-i18n="contact.replyTime">Replies within two working days.</p>
+            </div>
+
+            <div class="card info-card">
+              <span class="ic-icon" aria-hidden="true">☎️</span>
+              <b data-i18n="contact.phoneTitle">Student affairs</b>
+              <p><a class="link-inline" href="tel:+201554317640">+20 155 431 7640</a></p>
+              <p class="hint" data-i18n="contact.phoneHours">Sunday to Thursday, 9:00 – 15:00.</p>
+            </div>
+
+            <div class="card">
+              <div class="panel-head"><h3 data-i18n="contact.hoursTitle">Office hours</h3></div>
+              <div class="panel-body">
+                <table class="scale-table hours-table">
+                  <thead>
+                    <tr><th data-i18n="sched.date">Day</th><th data-i18n="contact.hours">Hours</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td data-i18n="day.sun">Sunday</td><td>09:00 – 15:00</td></tr>
+                    <tr><td data-i18n="day.mon">Monday</td><td>09:00 – 15:00</td></tr>
+                    <tr><td data-i18n="day.tue">Tuesday</td><td>09:00 – 13:00</td></tr>
+                    <tr><td data-i18n="day.wed">Wednesday</td><td>09:00 – 15:00</td></tr>
+                    <tr><td data-i18n="day.thu">Thursday</td><td>09:00 – 12:00</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="media-frame map-frame">
+              <iframe src="https://maps.google.com/maps?q=Sinai%20University%20Arish&amp;z=13&amp;output=embed" title="Campus location map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ================================ FAQ ================================ -->
+      <section class="section tight">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="eyebrow" data-i18n="contact.faqEyebrow">Questions</span>
+            <h2 class="section-title" data-i18n="contact.faqTitle">Before you register</h2>
+          </div>
+
+          <div class="faq">
+            <details class="faq-item" open>
+              <summary data-i18n="contact.faq1">Is this a real registration?</summary>
+              <p data-i18n="contact.faq1Text">No. CampusHub is a university Web Technology project built with HTML, CSS and JavaScript only. The form validates your input and stores a confirmation in your browser, but nothing is sent anywhere.</p>
+            </details>
+            <details class="faq-item">
+              <summary data-i18n="contact.faq2">Where is my data stored?</summary>
+              <p data-i18n="contact.faq2Text">In your browser's LocalStorage, on this device. Clearing site data removes it. You can see what is stored by opening the developer tools and looking at the <code>campushub.*</code> keys.</p>
+            </details>
+            <details class="faq-item">
+              <summary data-i18n="contact.faq3">Can I change my department later?</summary>
+              <p data-i18n="contact.faq3Text">Yes. Department changes are free before week six of the semester; after that an advisor has to approve it. Start with the advisor form on the departments page.</p>
+            </details>
+            <details class="faq-item">
+              <summary data-i18n="contact.faq4">How does the GPA calculator work?</summary>
+              <p data-i18n="contact.faq4Text">It multiplies each course's credit hours by the grade points you choose, adds the results, and divides by the total credit hours. The scale is a 4.0 scale and is configurable in the JavaScript.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col footer-brand">
+            <a class="brand" href="index.html">
+              <img src="images/logo.svg" alt="CampusHub logo">
+              <span>CampusHub<small data-i18n="brand.tagline">Student Portal</small></span>
+            </a>
+            <p data-i18n="footer.about">Your University. Your Journey. Your Future. A bilingual student portal built with HTML, CSS and vanilla JavaScript.</p>
+            <div class="social">
+              <a href="https://github.com/mohamed68-code" target="_blank" rel="noopener noreferrer" aria-label="CampusHub on GitHub">GH</a>
+              <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="CampusHub on LinkedIn">in</a>
+              <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="CampusHub on YouTube">YT</a>
+            </div>
+          </div>
+
+          <div class="footer-col">
+            <h4 data-i18n="footer.explore">Explore</h4>
+            <ul>
+              <li><a href="departments.html" data-i18n="nav.departments">Departments</a></li>
+              <li><a href="courses.html" data-i18n="nav.courses">Courses</a></li>
+              <li><a href="schedule.html" data-i18n="nav.schedule">Schedule</a></li>
+              <li><a href="student-life.html" data-i18n="nav.life">Student Life</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h5 data-i18n="footer.student">Student</h5>
+            <ul>
+              <li><a href="dashboard.html" data-i18n="nav.dashboard">Dashboard</a></li>
+              <li><a href="dashboard.html#gpa" data-i18n="footer.gpa">GPA calculator</a></li>
+              <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
+              <li><a href="student-life.html#events" data-i18n="footer.events">Events</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col newsletter-col">
+            <h6 data-i18n="footer.newsletter">Newsletter</h6>
+            <p class="small" data-i18n="footer.newsletterText">Campus news, deadlines and events — once a week, no spam.</p>
+            <form class="newsletter" id="newsletterForm" novalidate>
+              <label class="sr-only" for="newsletterEmail" data-i18n="footer.emailLabel">Email address</label>
+              <input type="email" id="newsletterEmail" name="newsletterEmail" placeholder="you@university.edu" required>
+              <button class="btn btn-sm" type="submit" data-i18n="footer.subscribe">Subscribe</button>
+            </form>
+            <p class="hint" data-i18n="footer.newsletterHint">Demo only — nothing is sent to a server.</p>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>© <span id="year">2026</span> CampusHub — <span data-i18n="footer.rights">All rights reserved.</span></span>
+          <nav aria-label="Footer navigation">
+            <a href="contact.html" data-i18n="footer.privacy">Privacy</a>
+            <a href="contact.html" data-i18n="footer.terms">Terms</a>
+            <a href="student-life.html" data-i18n="footer.accessibility">Accessibility</a>
+          </nav>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/assistant.js"></script>
+</body>
+</html>

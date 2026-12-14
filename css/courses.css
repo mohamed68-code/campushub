@@ -1,0 +1,183 @@
+/* ==========================================================================
+   CampusHub — courses.css
+   Page character: a catalogue. A sticky filter sidebar on one side, a dense
+   list of wide course rows on the other, with an enrolment counter on top.
+   ========================================================================== */
+
+.catalog-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--s-5);
+  flex-wrap: wrap;
+}
+.catalog-head h1 { font-size: clamp(2rem, 4vw, 3.2rem); }
+.catalog-head p { max-width: 62ch; margin-block-start: var(--s-3); }
+
+.catalog-badge {
+  display: grid;
+  gap: 2px;
+  padding: var(--s-4) var(--s-5);
+  border-radius: var(--r-md);
+  border: 1px solid var(--border-strong);
+  background: var(--glass-bg);
+  backdrop-filter: blur(14px);
+  box-shadow: var(--shadow-1);
+  min-width: 168px;
+}
+.catalog-badge b {
+  font-size: 2.1rem;
+  line-height: 1;
+  letter-spacing: -.03em;
+  background: var(--accent-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.catalog-badge span { font-size: 12px; font-weight: 700; color: var(--text-mute); text-transform: uppercase; letter-spacing: .08em; }
+
+/* ------------------------------ Layout ---------------------------------- */
+.catalog-layout {
+  display: grid;
+  grid-template-columns: 268px minmax(0, 1fr);
+  gap: clamp(20px, 3vw, 40px);
+  align-items: start;
+}
+
+.catalog-side {
+  position: sticky;
+  top: calc(var(--nav-h) + 16px);
+  display: grid;
+  gap: var(--s-4);
+  padding: var(--s-4);
+  border-radius: var(--r-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
+}
+.side-block { display: grid; gap: 8px; }
+.side-block .search { min-width: 0; padding: 9px 13px; }
+
+.side-list { display: grid; gap: 4px; }
+.side-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: var(--r-sm);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-dim);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: start;
+  cursor: pointer;
+  transition: all var(--dur-2) var(--ease);
+}
+.side-item i {
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: var(--r-pill);
+  background: var(--surface-2);
+  color: var(--text-mute);
+}
+.side-item:hover { background: var(--surface-2); color: var(--text); }
+.side-item[aria-pressed="true"] {
+  background: var(--accent-soft);
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+.side-item[aria-pressed="true"] i { background: var(--purple); color: #fff; }
+
+/* ------------------------------ Catalog bar ------------------------------ */
+.catalog-main { display: grid; gap: var(--s-4); }
+.catalog-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  padding-block-end: var(--s-2);
+  border-block-end: 1px solid var(--border);
+}
+.catalog-result { font-size: 13px; font-weight: 700; color: var(--text); letter-spacing: .02em; }
+
+/* ------------------------------ Course rows ------------------------------ */
+.course-list { display: grid; gap: 14px; }
+
+.course-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) auto;
+  gap: var(--s-4);
+  align-items: start;
+  padding: var(--s-4) var(--s-5);
+  border-radius: var(--r-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
+  transition: transform var(--dur-2) var(--ease), box-shadow var(--dur-2) var(--ease), border-color var(--dur-2) var(--ease);
+  overflow: hidden;
+}
+.course-row::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 3px;
+  background: var(--accent-grad);
+  opacity: 0;
+  transition: opacity var(--dur-2) var(--ease);
+}
+.course-row:hover { transform: translateY(-2px); box-shadow: var(--shadow-2); border-color: var(--border-strong); }
+.course-row:hover::before { opacity: 1; }
+.course-row.is-hidden { display: none; }
+.course-row.is-enrolled { border-color: var(--ok); background: linear-gradient(90deg, var(--ok-soft), transparent 40%); }
+
+.course-row .course-icon { width: 52px; height: 52px; font-size: 22px; border-radius: 16px; }
+.course-row-main { display: grid; gap: 6px; }
+.course-row-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.course-row-head h3 { font-size: 1.08rem; }
+.course-row p { font-size: 13.5px; max-width: 70ch; }
+.course-row .course-meta { font-size: 12px; }
+
+.course-row-actions {
+  display: grid;
+  gap: 8px;
+  justify-items: end;
+  align-content: start;
+}
+.course-row-actions .btn { min-width: 116px; }
+
+/* --------------------------- Responsive --------------------------------- */
+@media (max-width: 980px) {
+  .catalog-layout { grid-template-columns: 1fr; }
+  .catalog-side { position: static; }
+  .side-list { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+  .catalog-badge { width: 100%; }
+}
+
+@media (max-width: 760px) {
+  .course-row {
+    grid-template-columns: 44px minmax(0, 1fr);
+    padding: var(--s-4);
+  }
+  .course-row .course-icon { width: 42px; height: 42px; font-size: 18px; }
+  .course-row-actions {
+    grid-column: 1 / -1;
+    grid-auto-flow: column;
+    justify-items: stretch;
+    justify-content: start;
+    gap: 8px;
+  }
+  .course-row-actions .btn { min-width: 0; }
+}
+
+@media (max-width: 560px) {
+  .catalog-head { align-items: flex-start; }
+  .catalog-badge { padding: var(--s-3) var(--s-4); }
+  .catalog-badge b { font-size: 1.7rem; }
+}

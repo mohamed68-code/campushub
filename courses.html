@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Courses — CampusHub</title>
+  <meta name="description" content="The CampusHub course catalog: search, filter and enrol in courses across four departments. Enrolment is saved locally.">
+  <meta name="author" content="Mohamed Esam, Nouredin Negm, Mahmoud Eldamaty, Mohamed Reda">
+  <meta name="theme-color" content="#08090D">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Courses — CampusHub">
+  <meta property="og:description" content="The CampusHub course catalog: search, filter and enrol in courses across four departments. Enrolment is saved locally.">
+  <meta property="og:image" content="images/og-cover.svg">
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/courses.css">
+
+  <!-- theme.js and language.js run before the page paints so the stored theme and language never flash -->
+  <script src="js/theme.js"></script>
+  <script src="js/language.js"></script>
+</head>
+<body data-page="courses">
+  <div class="aurora" aria-hidden="true"></div>
+  <div class="grid-lines" aria-hidden="true"></div>
+  <canvas id="particles" aria-hidden="true"></canvas>
+
+  <div class="page-shell">
+    <header class="site-header">
+      <nav class="nav container" aria-label="Main navigation">
+        <a class="brand" href="index.html">
+          <img src="images/logo.svg" alt="CampusHub logo">
+          <span>CampusHub<small data-i18n="brand.tagline">Student Portal</small></span>
+        </a>
+
+        <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+          <li><a href="departments.html" data-i18n="nav.departments">Departments</a></li>
+          <li><a href="courses.html" data-i18n="nav.courses">Courses</a></li>
+          <li><a href="schedule.html" data-i18n="nav.schedule">Schedule</a></li>
+          <li><a href="student-life.html" data-i18n="nav.life">Student Life</a></li>
+          <li><a href="dashboard.html" data-i18n="nav.dashboard">Dashboard</a></li>
+          <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <button class="icon-btn" id="langToggle" type="button" aria-label="Switch language" data-tip="AR / EN">AR</button>
+          <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch theme" data-tip="Dark / Light">☾</button>
+          <a class="btn btn-sm nav-cta" href="dashboard.html" data-i18n="nav.myDashboard">My Dashboard</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <!-- ============================== PAGE HEAD ============================= -->
+      <section class="page-head">
+        <div class="container">
+          <nav class="crumbs" aria-label="Breadcrumb">
+            <a href="index.html" data-i18n="nav.home">Home</a>
+            <span aria-hidden="true">/</span>
+            <span data-i18n="nav.courses">Courses</span>
+          </nav>
+          <div class="catalog-head">
+            <div>
+              <span class="eyebrow" data-i18n="courses.eyebrow">Course catalog</span>
+              <h1 data-i18n="courses.title">Find your next course</h1>
+              <p data-i18n="courses.intro">Eight courses across four departments. Filter on the left, open a course for the full description, then enrol. Your enrolment is saved on this device.</p>
+            </div>
+            <div class="catalog-badge">
+              <b id="enrolledCount">0</b>
+              <span data-i18n="courses.enrolledNow">courses enrolled</span>
+              <a class="link-inline small" href="dashboard.html" data-i18n="courses.goDashboard">Open dashboard →</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== CATALOG =============================== -->
+      <section class="section tight">
+        <div class="container catalog-layout">
+          <!-- Sidebar filters -->
+          <aside class="catalog-side" aria-label="Course filters">
+            <div class="side-block">
+              <label class="label" for="courseSearch" data-i18n="courses.searchLabel">Search</label>
+              <div class="search">
+                <span class="search-icon" aria-hidden="true">⌕</span>
+                <input type="search" id="courseSearch" placeholder="Course name or code…" data-i18n-placeholder="courses.searchPlaceholder" autocomplete="off">
+              </div>
+            </div>
+
+            <div class="side-block">
+              <span class="label" data-i18n="courses.categoryLabel">Department</span>
+              <div class="side-list" id="courseFilters" role="group" aria-label="Filter by department">
+                <button class="side-item" type="button" data-filter="all" aria-pressed="true">
+                  <span data-i18n="courses.allCategories">All departments</span><i>8</i>
+                </button>
+                <button class="side-item" type="button" data-filter="cs" aria-pressed="false">
+                  <span data-i18n="dept.csName">Computer Science</span><i>4</i>
+                </button>
+                <button class="side-item" type="button" data-filter="it" aria-pressed="false">
+                  <span data-i18n="dept.itName">Information Technology</span><i>2</i>
+                </button>
+                <button class="side-item" type="button" data-filter="eng" aria-pressed="false">
+                  <span data-i18n="dept.engName">Engineering</span><i>1</i>
+                </button>
+                <button class="side-item" type="button" data-filter="biz" aria-pressed="false">
+                  <span data-i18n="dept.bizName">Business Administration</span><i>1</i>
+                </button>
+              </div>
+            </div>
+
+            <div class="side-block">
+              <label class="label" for="levelFilter" data-i18n="courses.levelLabel">Level</label>
+              <select class="select" id="levelFilter">
+                <option value="all" data-i18n="courses.levelAll">All levels</option>
+                <option value="beginner" data-i18n="course.levelBeginner">Beginner</option>
+                <option value="intermediate" data-i18n="course.levelIntermediate">Intermediate</option>
+                <option value="advanced" data-i18n="course.levelAdvanced">Advanced</option>
+              </select>
+            </div>
+
+            <div class="side-block">
+              <span class="label" data-i18n="courses.onlyMine">Show</span>
+              <label class="check-item" style="width:100%;">
+                <input type="checkbox" id="onlyEnrolled">
+                <span data-i18n="courses.onlyEnrolled">Enrolled courses only</span>
+              </label>
+            </div>
+
+            <button class="btn btn-ghost btn-sm btn-block" type="button" id="courseReset" data-i18n="courses.reset">Reset filters</button>
+          </aside>
+
+          <!-- Course list -->
+          <div class="catalog-main">
+            <div class="catalog-bar">
+              <span class="catalog-result" id="courseCount" aria-live="polite">8 courses</span>
+              <span class="hint" data-i18n="courses.sortHint">Sorted by course code</span>
+            </div>
+
+            <div class="course-list" id="courseGrid"></div>
+
+            <div class="empty-state" id="coursesEmpty" hidden>
+              <span class="empty-icon" aria-hidden="true">🎓</span>
+              <h3 data-i18n="courses.emptyTitle">Nothing matches those filters</h3>
+              <p data-i18n="courses.emptyText">Clear the filters, or search for a different course name or code.</p>
+              <button class="btn btn-sm" type="button" id="coursesEmptyReset" data-i18n="courses.reset">Reset filters</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== HOW IT WORKS ========================= -->
+      <section class="section tight">
+        <div class="container">
+          <div class="card card-body how-it-works reveal">
+            <div>
+              <span class="eyebrow" data-i18n="courses.howEyebrow">Enrolment</span>
+              <h2 data-i18n="courses.howTitle">How enrolment works</h2>
+              <p class="small" data-i18n="courses.howText">Enrolment is stored in your browser with <code>localStorage</code>. Nothing leaves this device, and nothing is lost when you refresh or close the tab.</p>
+            </div>
+            <ol class="steps">
+              <li>
+                <b data-i18n="courses.howStep1">Pick a course</b>
+                <span data-i18n="courses.howStep1Text">Use the filters or search to find it, then press Enroll on the card.</span>
+              </li>
+              <li>
+                <b data-i18n="courses.howStep2">Check the dashboard</b>
+                <span data-i18n="courses.howStep2Text">Enrolled courses appear on your dashboard with their credit hours.</span>
+              </li>
+              <li>
+                <b data-i18n="courses.howStep3">Drop or change any time</b>
+                <span data-i18n="courses.howStep3Text">Press Enrolled to remove a course. Duplicate enrolments are blocked automatically.</span>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== COURSE MODAL ========================= -->
+      <div class="modal" id="courseModal" role="dialog" aria-modal="true" aria-labelledby="courseModalTitle" aria-hidden="true">
+        <div class="modal-card card">
+          <div class="modal-head">
+            <div>
+              <span class="badge accent" id="courseModalCode">CS-301</span>
+              <h2 id="courseModalTitle">Web Development</h2>
+            </div>
+            <button class="modal-close" type="button" data-close-modal aria-label="Close">✕</button>
+          </div>
+          <div class="modal-body">
+            <p id="courseModalText"></p>
+            <div class="modal-facts" id="courseModalFacts"></div>
+            <h4 data-i18n="courses.topics">What you will cover</h4>
+            <ul class="list-check" id="courseModalTopics"></ul>
+            <div class="row">
+              <button class="btn btn-sm" type="button" id="courseModalEnroll" data-i18n="common.enroll">Enroll</button>
+              <a class="btn btn-sm btn-ghost" href="schedule.html" data-i18n="common.viewSchedule">View schedule</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col footer-brand">
+            <a class="brand" href="index.html">
+              <img src="images/logo.svg" alt="CampusHub logo">
+              <span>CampusHub<small data-i18n="brand.tagline">Student Portal</small></span>
+            </a>
+            <p data-i18n="footer.about">Your University. Your Journey. Your Future. A bilingual student portal built with HTML, CSS and vanilla JavaScript.</p>
+            <div class="social">
+              <a href="https://github.com/mohamed68-code" target="_blank" rel="noopener noreferrer" aria-label="CampusHub on GitHub">GH</a>
+              <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="CampusHub on LinkedIn">in</a>
+              <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="CampusHub on YouTube">YT</a>
+            </div>
+          </div>
+
+          <div class="footer-col">
+            <h4 data-i18n="footer.explore">Explore</h4>
+            <ul>
+              <li><a href="departments.html" data-i18n="nav.departments">Departments</a></li>
+              <li><a href="courses.html" data-i18n="nav.courses">Courses</a></li>
+              <li><a href="schedule.html" data-i18n="nav.schedule">Schedule</a></li>
+              <li><a href="student-life.html" data-i18n="nav.life">Student Life</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h5 data-i18n="footer.student">Student</h5>
+            <ul>
+              <li><a href="dashboard.html" data-i18n="nav.dashboard">Dashboard</a></li>
+              <li><a href="dashboard.html#gpa" data-i18n="footer.gpa">GPA calculator</a></li>
+              <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
+              <li><a href="student-life.html#events" data-i18n="footer.events">Events</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col newsletter-col">
+            <h6 data-i18n="footer.newsletter">Newsletter</h6>
+            <p class="small" data-i18n="footer.newsletterText">Campus news, deadlines and events — once a week, no spam.</p>
+            <form class="newsletter" id="newsletterForm" novalidate>
+              <label class="sr-only" for="newsletterEmail" data-i18n="footer.emailLabel">Email address</label>
+              <input type="email" id="newsletterEmail" name="newsletterEmail" placeholder="you@university.edu" required>
+              <button class="btn btn-sm" type="submit" data-i18n="footer.subscribe">Subscribe</button>
+            </form>
+            <p class="hint" data-i18n="footer.newsletterHint">Demo only — nothing is sent to a server.</p>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>© <span id="year">2026</span> CampusHub — <span data-i18n="footer.rights">All rights reserved.</span></span>
+          <nav aria-label="Footer navigation">
+            <a href="contact.html" data-i18n="footer.privacy">Privacy</a>
+            <a href="contact.html" data-i18n="footer.terms">Terms</a>
+            <a href="student-life.html" data-i18n="footer.accessibility">Accessibility</a>
+          </nav>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/courses.js"></script>
+  <script src="js/assistant.js"></script>
+</body>
+</html>

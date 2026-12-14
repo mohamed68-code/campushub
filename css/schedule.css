@@ -1,0 +1,128 @@
+/* ==========================================================================
+   CampusHub — schedule.css
+   Page character: a real timetable. Grid-like table with a sticky time
+   column, tinted lab blocks, a highlighted "today" column, and a countdown
+   card for the next class.
+   ========================================================================== */
+
+.sched-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--s-5);
+  flex-wrap: wrap;
+}
+.sched-meta {
+  display: flex;
+  gap: var(--s-4);
+  flex-wrap: wrap;
+}
+.sched-meta div {
+  display: grid;
+  gap: 2px;
+  padding: var(--s-3) var(--s-4);
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  min-width: 108px;
+}
+.sched-meta b { font-size: .95rem; letter-spacing: -.01em; }
+.sched-meta span { font-size: 11.5px; color: var(--text-mute); font-weight: 600; }
+
+.sched-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: clamp(20px, 3vw, 36px);
+  align-items: start;
+}
+.sched-main { display: grid; gap: var(--s-4); }
+.sched-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+  flex-wrap: wrap;
+}
+.sched-bar h2 { font-size: clamp(1.2rem, 2vw, 1.5rem); }
+
+/* ------------------------------- Timetable ------------------------------ */
+.timetable { min-width: 800px; }
+.timetable .time-col { width: 132px; }
+.timetable .days-col { text-align: center; letter-spacing: .16em; }
+.timetable thead th[data-day] { text-align: center; }
+.timetable tbody th {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-mute);
+  text-align: start;
+  white-space: nowrap;
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 2;
+  background: var(--surface-2);
+}
+.timetable td { height: 74px; padding: 10px 12px; }
+.timetable td .slot .room { display: block; white-space: nowrap; font-size: 11.5px; color: var(--text-mute); }
+
+.timetable td .slot b { font-size: 13px; display: block; }
+.timetable td .slot span { font-size: 11.5px; color: var(--text-mute); }
+.timetable td.lab {
+  background: linear-gradient(180deg, rgba(56, 189, 248, .12), rgba(56, 189, 248, .04));
+  border-inline-start: 2px solid var(--blue);
+}
+.timetable td.lab .slot b { color: var(--blue); }
+.timetable td.is-empty { color: var(--text-mute); font-size: 12px; text-align: center; }
+
+/* Today's column */
+.timetable th.is-today {
+  color: var(--warn) !important;
+  background: var(--warn-soft) !important;
+}
+.timetable td.is-today { box-shadow: inset 0 0 0 2px var(--warn-soft); }
+
+/* ------------------------------- Side column ---------------------------- */
+.sched-side { display: grid; gap: var(--s-4); position: sticky; top: calc(var(--nav-h) + 16px); }
+
+.next-class {
+  padding: var(--s-5);
+  display: grid;
+  gap: var(--s-3);
+  border-color: var(--border-strong);
+  background:
+    radial-gradient(120% 120% at 100% 0%, var(--accent-soft), transparent 60%),
+    var(--surface);
+}
+.next-class b { font-size: 1.05rem; display: block; }
+.next-count {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -.03em;
+  background: var(--accent-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  line-height: 1.1;
+}
+
+/* ------------------------------- Exams table ---------------------------- */
+.exams { min-width: 640px; }
+.exams tbody th[scope="row"],
+.exams tbody th[scope="rowgroup"] {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+.exams tbody tr:hover td { background: var(--row-hover); }
+
+@media (max-width: 1080px) {
+  .sched-layout { grid-template-columns: 1fr; }
+  .sched-side { position: static; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+}
+
+@media (max-width: 760px) {
+  .sched-meta { width: 100%; }
+  .sched-meta div { flex: 1 1 30%; min-width: 0; }
+  .timetable { min-width: 780px; }
+  .timetable td { height: 66px; }
+  .next-count { font-size: 1.6rem; }
+}

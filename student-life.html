@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Life — CampusHub</title>
+  <meta name="description" content="Clubs, events, gallery and campus media at CampusHub. Register for events in one tap.">
+  <meta name="author" content="Mohamed Esam, Nouredin Negm, Mahmoud Eldamaty, Mohamed Reda">
+  <meta name="theme-color" content="#08090D">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Student Life — CampusHub">
+  <meta property="og:description" content="Clubs, events, gallery and campus media at CampusHub. Register for events in one tap.">
+  <meta property="og:image" content="images/og-cover.svg">
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/student-life.css">
+
+  <!-- theme.js and language.js run before the page paints so the stored theme and language never flash -->
+  <script src="js/theme.js"></script>
+  <script src="js/language.js"></script>
+</head>
+<body data-page="student-life">
+  <div class="aurora" aria-hidden="true"></div>
+  <div class="grid-lines" aria-hidden="true"></div>
+  <canvas id="particles" aria-hidden="true"></canvas>
+
+  <div class="page-shell">
+    <header class="site-header">
+      <nav class="nav container" aria-label="Main navigation">
+        <a class="brand" href="index.html">
+          <img src="images/logo.svg" alt="CampusHub logo">
+          <span>CampusHub<small data-i18n="brand.tagline">Student Portal</small></span>
+        </a>
+
+        <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+          <li><a href="departments.html" data-i18n="nav.departments">Departments</a></li>
+          <li><a href="courses.html" data-i18n="nav.courses">Courses</a></li>
+          <li><a href="schedule.html" data-i18n="nav.schedule">Schedule</a></li>
+          <li><a href="student-life.html" data-i18n="nav.life">Student Life</a></li>
+          <li><a href="dashboard.html" data-i18n="nav.dashboard">Dashboard</a></li>
+          <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <button class="icon-btn" id="langToggle" type="button" aria-label="Switch language" data-tip="AR / EN">AR</button>
+          <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch theme" data-tip="Dark / Light">☾</button>
+          <a class="btn btn-sm nav-cta" href="dashboard.html" data-i18n="nav.myDashboard">My Dashboard</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <!-- ============================== PAGE HEAD ============================= -->
+      <section class="page-head life-head">
+        <div class="container">
+          <nav class="crumbs" aria-label="Breadcrumb">
+            <a href="index.html" data-i18n="nav.home">Home</a>
+            <span aria-hidden="true">/</span>
+            <span data-i18n="nav.life">Student Life</span>
+          </nav>
+          <span class="eyebrow" data-i18n="life.eyebrow">Beyond the lecture hall</span>
+          <h1 data-i18n="life.title">University is also what happens outside class</h1>
+          <p data-i18n="life.intro">Twenty-four clubs, a hackathon every semester, a gallery of campus days, and events you can register for in one tap. This is the part of CampusHub that has nothing to do with grades.</p>
+        </div>
+      </section>
+
+      <!-- ============================== FEATURE =============================== -->
+      <section class="section tight">
+        <div class="container life-feature">
+          <figure class="life-hero">
+            <img src="images/gallery-1.svg" alt="Students gathered on the main campus quad in the afternoon">
+            <figcaption data-i18n="life.featureCaption">Campus quad, orientation week</figcaption>
+          </figure>
+          <div class="life-story">
+            <span class="eyebrow" data-i18n="life.featureEyebrow">Featured story</span>
+            <h2 data-i18n="life.featureTitle">The 48-hour hackathon that started as a joke</h2>
+            <p class="byline">
+              <span data-i18n="life.byline">By the CampusHub media team</span> ·
+              <time datetime="2026-12-10" data-i18n="life.bylineDate">10 December 2026</time>
+            </p>
+            <p class="drop-cap" data-i18n="life.featureText1">Three students, one whiteboard and a broken coffee machine. That is how last semester's winning project began — a bus-tracking app built in a single weekend because the team kept missing the 7:40 shuttle.</p>
+            <p data-i18n="life.featureText2">This December the hackathon returns with double the space, mentors from four companies, and a rule change students asked for: teams of two are now allowed. Registration closes on 19 December, and there is no entry fee.</p>
+            <blockquote data-i18n="life.featureQuote">"We did not win because we were the best programmers. We won because we were the only team that finished."</blockquote>
+            <div class="row">
+              <a class="btn btn-sm" href="#events" data-i18n="life.registerNow">Register for an event</a>
+              <a class="btn btn-sm btn-ghost" href="#gallery" data-i18n="life.seeGallery">See the gallery</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================ CLUBS ============================== -->
+      <section class="section tight" id="clubs">
+        <div class="container">
+          <div class="spread reveal" style="margin-block-end:var(--s-4);">
+            <div class="section-head" style="margin:0;">
+              <span class="eyebrow" data-i18n="life.clubsEyebrow">Clubs</span>
+              <h2 class="section-title" data-i18n="life.clubsTitle">Find your people</h2>
+            </div>
+            <span class="hint" data-i18n="life.clubsHint">Scroll sideways for more →</span>
+          </div>
+
+          <div class="club-strip" id="clubStrip">
+            <article class="club-card card">
+              <span class="club-icon" aria-hidden="true">💻</span>
+              <h3 data-i18n="life.club1">ACM Coding Club</h3>
+              <p class="small" data-i18n="life.club1Text">Weekly contests, interview practice and a mentorship pair for every new member.</p>
+              <div class="club-foot">
+                <span class="badge">142 <span data-i18n="life.members">members</span></span>
+                <button class="btn btn-sm btn-soft" type="button" data-club="acm" data-i18n="life.join">Join</button>
+              </div>
+            </article>
+
+            <article class="club-card card">
+              <span class="club-icon" aria-hidden="true">🤖</span>
+              <h3 data-i18n="life.club2">Robotics Team</h3>
+              <p class="small" data-i18n="life.club2Text">Build and compete. The team placed second in the national line-follower league.</p>
+              <div class="club-foot">
+                <span class="badge">38 <span data-i18n="life.members">members</span></span>
+                <button class="btn btn-sm btn-soft" type="button" data-club="robotics" data-i18n="life.join">Join</button>
+              </div>
+            </article>
+
+            <article class="club-card card">
+              <span class="club-icon" aria-hidden="true">🎬</span>
+              <h3 data-i18n="life.club3">Media &amp; Film</h3>
+              <p class="small" data-i18n="life.club3Text">Shoot campus stories, edit them, and publish on the university channel.</p>
+              <div class="club-foot">
+                <span class="badge">67 <span data-i18n="life.members">members</span></span>
+                <button class="btn btn-sm btn-soft" type="button" data-club="media" data-i18n="life.join">Join</button>
+              </div>
+            </article>
+
+            <article class="club-card card">
+              <span class="club-icon" aria-hidden="true">🎨</span>
+              <h3 data-i18n="life.club4">Design Society</h3>
+              <p class="small" data-i18n="life.club4Text">Critique nights, portfolio reviews and a yearly exhibition in the main hall.</p>
+              <div class="club-foot">
+                <span class="badge">84 <span data-i18n="life.members">members</span></span>
+                <button class="btn btn-sm btn-soft" type="button" data-club="design" data-i18n="life.join">Join</button>
+              </div>
+            </article>
+
+            <article class="club-card card">
+              <span class="club-icon" aria-hidden="true">⚽</span>
+              <h3 data-i18n="life.club5">Sports Union</h3>
+              <p class="small" data-i18n="life.club5Text">Football, basketball and running teams with inter-faculty tournaments.</p>
+              <div class="club-foot">
+                <span class="badge">210 <span data-i18n="life.members">members</span></span>
+                <button class="btn btn-sm btn-soft" type="button" data-club="sports" data-i18n="life.join">Join</button>
+              </div>
+            </article>
+
+            <article class="club-card card">
+              <span class="club-icon" aria-hidden="true">🌍</span>
+              <h3 data-i18n="life.club6">Volunteers</h3>
+              <p class="small" data-i18n="life.club6Text">Community teaching, blood drives and the annual winter clothing campaign.</p>
+              <div class="club-foot">
+                <span class="badge">156 <span data-i18n="life.members">members</span></span>
+                <button class="btn btn-sm btn-soft" type="button" data-club="volunteers" data-i18n="life.join">Join</button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- =============================== EVENTS ============================== -->
+      <section class="section tight" id="events">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="eyebrow" data-i18n="life.eventsEyebrow">Register</span>
+            <h2 class="section-title" data-i18n="life.eventsTitle">Upcoming campus events</h2>
+            <p class="section-sub" data-i18n="life.eventsSub">Press Register and your spot is saved on this device. Press again to cancel.</p>
+          </div>
+
+          <div class="event-list">
+            <article class="event-row card">
+              <img src="images/event-1.svg" alt="AI and data summit event artwork">
+              <div class="event-row-body">
+                <div class="event-row-top">
+                  <span class="badge accent" data-i18n="home.eventTagSummit">Summit</span>
+                  <time datetime="2026-12-18" data-i18n="life.event1Date">18 December · 10:00</time>
+                </div>
+                <h3 data-i18n="event.aiSummit">AI &amp; Data Summit</h3>
+                <p class="small" data-i18n="life.event1Text">Three talks from industry engineers on shipping machine learning, plus a Q&amp;A on internships.</p>
+                <div class="event-row-foot">
+                  <span class="small muted" data-i18n="life.seats">120 seats · main hall</span>
+                  <button class="btn btn-sm" type="button" data-event="summit" data-i18n="life.register">Register</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="event-row card">
+              <img src="images/event-2.svg" alt="Campus hackathon event artwork">
+              <div class="event-row-body">
+                <div class="event-row-top">
+                  <span class="badge" data-i18n="home.eventTagHack">Hackathon</span>
+                  <time datetime="2026-12-21" data-i18n="life.event2Date">21 December · 09:00</time>
+                </div>
+                <h3 data-i18n="event.hackathon">48-Hour Campus Hackathon</h3>
+                <p class="small" data-i18n="life.event2Text">Teams of two to four. Mentors on site, free meals, and a demo day in front of the faculty.</p>
+                <div class="event-row-foot">
+                  <span class="small muted" data-i18n="life.seats2">80 seats · innovation lab</span>
+                  <button class="btn btn-sm" type="button" data-event="hackathon" data-i18n="life.register">Register</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="event-row card">
+              <img src="images/event-3.svg" alt="Career day event artwork">
+              <div class="event-row-body">
+                <div class="event-row-top">
+                  <span class="badge ok" data-i18n="home.eventTagCareer">Career</span>
+                  <time datetime="2026-12-27" data-i18n="life.event3Date">27 December · 11:00</time>
+                </div>
+                <h3 data-i18n="event.careerDay">Career Day &amp; Internships</h3>
+                <p class="small" data-i18n="life.event3Text">Fourteen companies, CV reviews and on-the-spot interviews for summer internships.</p>
+                <div class="event-row-foot">
+                  <span class="small muted" data-i18n="life.seats3">200 seats · conference centre</span>
+                  <button class="btn btn-sm" type="button" data-event="career" data-i18n="life.register">Register</button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- =============================== GALLERY ============================= -->
+      <section class="section tight" id="gallery">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="eyebrow" data-i18n="life.galleryEyebrow">Gallery</span>
+            <h2 class="section-title" data-i18n="life.galleryTitle">Six days on campus</h2>
+            <p class="section-sub" data-i18n="life.gallerySub">Tap any photo to open it full size.</p>
+          </div>
+
+          <div class="gallery life-gallery" id="lifeGallery">
+            <button type="button" data-src="images/gallery-2.svg" data-caption="The library reading room at 8 AM">
+              <img src="images/gallery-2.svg" alt="The library reading room in the morning">
+            </button>
+            <button type="button" data-src="images/gallery-3.svg" data-caption="Networking lab, level 2">
+              <img src="images/gallery-3.svg" alt="Students working in the networking lab">
+            </button>
+            <button type="button" data-src="images/gallery-4.svg" data-caption="Inter-faculty football final">
+              <img src="images/gallery-4.svg" alt="Inter-faculty football match on the campus field">
+            </button>
+            <button type="button" data-src="images/gallery-5.svg" data-caption="Graduation day, class of 2026">
+              <img src="images/gallery-5.svg" alt="Graduation ceremony for the class of 2026">
+            </button>
+            <button type="button" data-src="images/gallery-6.svg" data-caption="Clubs fair on the main walkway">
+              <img src="images/gallery-6.svg" alt="Club fair stands along the main walkway">
+            </button>
+            <button type="button" data-src="images/gallery-1.svg" data-caption="Orientation week on the quad">
+              <img src="images/gallery-1.svg" alt="Students at orientation week on the quad">
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================ MEDIA ============================== -->
+      <section class="section tight">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="eyebrow" data-i18n="life.mediaEyebrow">Watch</span>
+            <h2 class="section-title" data-i18n="life.mediaTitle">Campus in motion</h2>
+          </div>
+          <div class="media-grid">
+            <figure class="media-item">
+              <div class="media-frame">
+                <video controls muted loop playsinline poster="images/gallery-1.svg">
+                  <source src="videos/campus-loop.mp4" type="video/mp4">
+                  <span data-i18n="life.videoFallback">Your browser does not support the video tag.</span>
+                </video>
+              </div>
+              <figcaption class="small muted" data-i18n="life.videoCaption">A short loop from the campus media club.</figcaption>
+            </figure>
+            <figure class="media-item">
+              <div class="media-frame">
+                <iframe src="https://www.youtube.com/embed/ScMzIvxBSi4" title="Campus tour video"
+                        loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen></iframe>
+              </div>
+              <figcaption class="small muted" data-i18n="life.iframeCaption">Embedded campus tour video.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================ LISTS ============================== -->
+      <section class="section tight">
+        <div class="container life-lists">
+          <div class="reveal">
+            <span class="eyebrow" data-i18n="life.joinEyebrow">Get involved</span>
+            <h2 data-i18n="life.joinTitle">How to join a club</h2>
+            <ol class="steps mt-3">
+              <li>
+                <b data-i18n="life.joinStep1">Pick a club</b>
+                <span data-i18n="life.joinStep1Text">Scroll the strip above and press Join on the one that fits.</span>
+              </li>
+              <li>
+                <b data-i18n="life.joinStep2">Come to one meeting</b>
+                <span data-i18n="life.joinStep2Text">Every club meets at least once a week, usually in the activity hall.</span>
+              </li>
+              <li>
+                <b data-i18n="life.joinStep3">Bring a friend</b>
+                <span data-i18n="life.joinStep3Text">Most clubs waive the small membership fee for pairs in the first month.</span>
+              </li>
+            </ol>
+          </div>
+
+          <div class="reveal" data-delay="1">
+            <h3 data-i18n="life.whyTitle">Why it is worth it</h3>
+            <ul class="list-check mt-2">
+              <li data-i18n="life.why1">A portfolio project you actually care about</li>
+              <li data-i18n="life.why2">Mentors who have done the interviews you are about to do</li>
+              <li data-i18n="life.why3">Friends outside your own department</li>
+            </ul>
+
+            <h4 class="mt-3" data-i18n="life.activitiesTitle">What a semester looks like</h4>
+            <ul class="nested-list">
+              <li data-i18n="life.act1">Technical activities
+                <ul>
+                  <li data-i18n="life.act1a">Weekly coding contests</li>
+                  <li data-i18n="life.act1b">Hardware and robotics workshops</li>
+                </ul>
+              </li>
+              <li data-i18n="life.act2">Creative activities
+                <ul>
+                  <li data-i18n="life.act2a">Film nights and photo walks</li>
+                  <li data-i18n="life.act2b">Design critique sessions</li>
+                </ul>
+              </li>
+              <li data-i18n="life.act3">Community activities
+                <ul>
+                  <li data-i18n="life.act3a">Winter clothing drive</li>
+                  <li data-i18n="life.act3b">Free tutoring for first years</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- =============================== LIGHTBOX ============================ -->
+      <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview" aria-hidden="true">
+        <button class="lb-close" type="button" data-close-lightbox aria-label="Close preview">✕</button>
+        <figure>
+          <img id="lightboxImg" src="images/gallery-1.svg" alt="">
+          <figcaption id="lightboxCaption"></figcaption>
+        </figure>
+      </div>
+
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col footer-brand">
+            <a class="brand" href="index.html">
+              <img src="images/logo.svg" alt="CampusHub logo">
+              <span>CampusHub<small data-i18n="brand.tagline">Student Portal</small></span>
+            </a>
+            <p data-i18n="footer.about">Your University. Your Journey. Your Future. A bilingual student portal built with HTML, CSS and vanilla JavaScript.</p>
+            <div class="social">
+              <a href="https://github.com/mohamed68-code" target="_blank" rel="noopener noreferrer" aria-label="CampusHub on GitHub">GH</a>
+              <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="CampusHub on LinkedIn">in</a>
+              <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="CampusHub on YouTube">YT</a>
+            </div>
+          </div>
+
+          <div class="footer-col">
+            <h4 data-i18n="footer.explore">Explore</h4>
+            <ul>
+              <li><a href="departments.html" data-i18n="nav.departments">Departments</a></li>
+              <li><a href="courses.html" data-i18n="nav.courses">Courses</a></li>
+              <li><a href="schedule.html" data-i18n="nav.schedule">Schedule</a></li>
+              <li><a href="student-life.html" data-i18n="nav.life">Student Life</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h5 data-i18n="footer.student">Student</h5>
+            <ul>
+              <li><a href="dashboard.html" data-i18n="nav.dashboard">Dashboard</a></li>
+              <li><a href="dashboard.html#gpa" data-i18n="footer.gpa">GPA calculator</a></li>
+              <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
+              <li><a href="student-life.html#events" data-i18n="footer.events">Events</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col newsletter-col">
+            <h6 data-i18n="footer.newsletter">Newsletter</h6>
+            <p class="small" data-i18n="footer.newsletterText">Campus news, deadlines and events — once a week, no spam.</p>
+            <form class="newsletter" id="newsletterForm" novalidate>
+              <label class="sr-only" for="newsletterEmail" data-i18n="footer.emailLabel">Email address</label>
+              <input type="email" id="newsletterEmail" name="newsletterEmail" placeholder="you@university.edu" required>
+              <button class="btn btn-sm" type="submit" data-i18n="footer.subscribe">Subscribe</button>
+            </form>
+            <p class="hint" data-i18n="footer.newsletterHint">Demo only — nothing is sent to a server.</p>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>© <span id="year">2026</span> CampusHub — <span data-i18n="footer.rights">All rights reserved.</span></span>
+          <nav aria-label="Footer navigation">
+            <a href="contact.html" data-i18n="footer.privacy">Privacy</a>
+            <a href="contact.html" data-i18n="footer.terms">Terms</a>
+            <a href="student-life.html" data-i18n="footer.accessibility">Accessibility</a>
+          </nav>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/assistant.js"></script>
+</body>
+</html>

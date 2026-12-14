@@ -1,0 +1,128 @@
+/* ==========================================================================
+   CampusHub — contact.css
+   Page character: a registration desk. A long validated form in a panel on
+   one side, contact details, office hours and a map on the other, and an
+   FAQ accordion underneath.
+   ========================================================================== */
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: clamp(20px, 3vw, 36px);
+  align-items: start;
+}
+.contact-form-panel { overflow: visible; }
+.contact-form-panel .panel-head h2 { font-size: 1.15rem; }
+.contact-aside { display: grid; gap: var(--s-4); }
+
+/* ------------------------------- Form shell ----------------------------- */
+.form-section {
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: var(--s-5);
+  margin: 0;
+  display: grid;
+  gap: var(--s-4);
+  background: var(--surface);
+}
+.form-section legend {
+  padding-inline: 10px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+.form-section:focus-within { border-color: var(--border-strong); }
+
+.input-with-action { position: relative; display: grid; }
+.input-with-action .input { padding-inline-end: 46px; }
+.input-with-action .peek {
+  position: absolute;
+  inset-inline-end: 6px;
+  inset-block-start: 50%;
+  translate: 0 -50%;
+  width: 34px; height: 34px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-mute);
+  cursor: pointer;
+  font-size: 14px;
+}
+.input-with-action .peek:hover { background: var(--surface-2); color: var(--text); }
+
+.terms { align-items: flex-start; width: 100%; }
+.terms input { margin-block-start: 3px; }
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3);
+  padding-block-start: var(--s-2);
+}
+.form-actions .hint { margin-inline-start: auto; }
+
+/* Invalid field shake, once, when the form is submitted with errors */
+@keyframes field-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+.field.invalid.shake { animation: field-shake .32s var(--ease) 1; }
+
+/* ------------------------------- Info cards ----------------------------- */
+.info-card .link-inline { justify-self: start; }
+.hours-table { background: var(--surface); }
+.hours-table td:first-child { font-weight: 700; text-align: start; }
+.map-frame { aspect-ratio: 4 / 3; }
+
+/* --------------------------------- FAQ ---------------------------------- */
+.faq { display: grid; gap: 12px; max-width: 900px; }
+.faq-item {
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  padding: var(--s-4) var(--s-5);
+  transition: border-color var(--dur-2) var(--ease), background-color var(--dur-2) var(--ease);
+}
+.faq-item[open] { border-color: var(--border-strong); background: var(--surface-2); }
+.faq-item summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 15px;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::before {
+  content: "+";
+  width: 24px; height: 24px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--purple);
+  font-weight: 800;
+  flex: 0 0 auto;
+  transition: transform var(--dur-2) var(--ease);
+}
+.faq-item[open] summary::before { content: "−"; transform: rotate(180deg); }
+.faq-item p { margin-block-start: var(--s-3); font-size: 14px; }
+
+@media (max-width: 1080px) {
+  .contact-layout { grid-template-columns: 1fr; }
+  .contact-aside { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .map-frame { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
+}
+
+@media (max-width: 760px) {
+  .form-section { padding: var(--s-4); }
+  .form-grid { grid-template-columns: 1fr; }
+  .form-actions .hint { margin-inline-start: 0; width: 100%; }
+  .form-actions .btn { flex: 1 1 100%; }
+  .contact-aside { grid-template-columns: 1fr; }
+}

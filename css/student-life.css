@@ -1,0 +1,164 @@
+/* ==========================================================================
+   CampusHub — student-life.css
+   Page character: an editorial magazine. A large feature story with a drop
+   cap, a sideways-scrolling club strip, event rows, a masonry gallery and a
+   two-column media section.
+   ========================================================================== */
+
+.life-head h1 { max-width: 22ch; }
+.life-head p { max-width: 66ch; }
+
+/* -------------------------------- Feature ------------------------------- */
+.life-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: start;
+}
+.life-hero {
+  margin: 0;
+  position: sticky;
+  top: calc(var(--nav-h) + 20px);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-2);
+  background: var(--surface-2);
+}
+.life-hero img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+.life-hero figcaption {
+  padding: 10px 16px;
+  font-size: 12px;
+  color: var(--text-mute);
+  background: var(--surface);
+  border-block-start: 1px solid var(--border);
+}
+
+.life-story { display: grid; gap: var(--s-3); align-content: start; }
+.life-story h2 { font-size: clamp(1.7rem, 3.4vw, 2.6rem); letter-spacing: -.03em; }
+.byline {
+  font-size: 12.5px;
+  color: var(--text-mute);
+  font-weight: 600;
+  letter-spacing: .02em;
+}
+.drop-cap::first-letter {
+  font-size: 1.45em;
+  font-weight: 800;
+  color: var(--purple);
+  padding-inline-end: 2px;
+}
+.life-story p { font-size: 15.5px; max-width: 62ch; }
+.life-story blockquote { margin-block: var(--s-2); font-size: 15px; }
+
+/* ------------------------------ Club strip ------------------------------ */
+.club-strip {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(260px, 300px);
+  gap: 16px;
+  overflow-x: auto;
+  padding-block-end: var(--s-3);
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+}
+.club-strip .club-card { scroll-snap-align: start; }
+.club-strip::-webkit-scrollbar { height: 8px; }
+.club-strip::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
+.club-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  margin-block-start: auto;
+  padding-block-start: var(--s-2);
+}
+.club-card { display: grid; gap: 8px; align-content: start; }
+.club-card h3 { font-size: 1.02rem; }
+.club-card p { min-height: 3.4em; }
+
+/* ------------------------------- Event rows ----------------------------- */
+.event-list { display: grid; gap: 16px; }
+.event-row {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  overflow: hidden;
+}
+.event-row > img {
+  width: 100%; height: 100%;
+  min-height: 190px;
+  object-fit: cover;
+}
+.event-row-body { padding: clamp(18px, 2.4vw, 28px); display: grid; gap: 8px; align-content: start; }
+.event-row-top { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.event-row-top time { font-size: 12.5px; color: var(--text-mute); font-weight: 600; }
+.event-row-body h3 { font-size: 1.25rem; }
+.event-row-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  flex-wrap: wrap;
+  margin-block-start: var(--s-2);
+  padding-block-start: var(--s-3);
+  border-block-start: 1px solid var(--border);
+}
+.event-row.is-registered { border-color: var(--ok); }
+
+/* -------------------------------- Gallery ------------------------------- */
+.life-gallery {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 180px;
+  gap: 12px;
+}
+.life-gallery button:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+.life-gallery button:nth-child(2) { grid-row: span 1; }
+.life-gallery button:nth-child(3) { grid-column: span 2; }
+.life-gallery button:nth-child(4) { grid-row: span 2; }
+.life-gallery button:nth-child(5) { grid-column: span 2; }
+.life-gallery button:nth-child(6) { grid-column: span 1; }
+
+/* --------------------------------- Media -------------------------------- */
+.media-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 2.4vw, 28px);
+}
+.media-item { margin: 0; display: grid; gap: 8px; }
+.media-item figcaption { text-align: center; }
+
+/* --------------------------------- Lists -------------------------------- */
+.life-lists {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(24px, 4vw, 56px);
+  align-items: start;
+}
+.life-lists h2, .life-lists h3 { font-size: clamp(1.3rem, 2.2vw, 1.7rem); }
+
+@media (max-width: 1080px) {
+  .life-feature { grid-template-columns: 1fr; }
+  .life-hero { position: static; }
+  .life-hero img { aspect-ratio: 16 / 9; }
+  .life-gallery { grid-auto-rows: 150px; }
+}
+
+@media (max-width: 860px) {
+  .event-row { grid-template-columns: 1fr; }
+  .event-row > img { min-height: 150px; max-height: 190px; aspect-ratio: 16 / 7; }
+  .media-grid { grid-template-columns: 1fr; }
+  .life-lists { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 620px) {
+  .life-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 140px; }
+  .life-gallery button:nth-child(1),
+  .life-gallery button:nth-child(3),
+  .life-gallery button:nth-child(5) { grid-column: span 2; grid-row: span 1; }
+  .club-strip { grid-auto-columns: 82%; }
+  .drop-cap::first-letter { font-size: 2.8rem; }
+}

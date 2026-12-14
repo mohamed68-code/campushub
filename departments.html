@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Departments — CampusHub</title>
+  <meta name="description" content="Explore the four CampusHub departments: Computer Science, Information Technology, Engineering and Business Administration.">
+  <meta name="author" content="Mohamed Esam, Nouredin Negm, Mahmoud Eldamaty, Mohamed Reda">
+  <meta name="theme-color" content="#08090D">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Departments — CampusHub">
+  <meta property="og:description" content="Explore the four CampusHub departments: Computer Science, Information Technology, Engineering and Business Administration.">
+  <meta property="og:image" content="images/og-cover.svg">
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/departments.css">
+
+  <!-- theme.js and language.js run before the page paints so the stored theme and language never flash -->
+  <script src="js/theme.js"></script>
+  <script src="js/language.js"></script>
+</head>
+<body data-page="departments">
+  <div class="aurora" aria-hidden="true"></div>
+  <div class="grid-lines" aria-hidden="true"></div>
+  <canvas id="particles" aria-hidden="true"></canvas>
+
+  <div class="page-shell">
+    <header class="site-header">
+      <nav class="nav container" aria-label="Main navigation">
+        <a class="brand" href="index.html">
+          <img src="images/logo.svg" alt="CampusHub logo">
+          <span>CampusHub<small data-i18n="brand.tagline">Student Portal</small></span>
+        </a>
+
+        <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+          <li><a href="departments.html" data-i18n="nav.departments">Departments</a></li>
+          <li><a href="courses.html" data-i18n="nav.courses">Courses</a></li>
+          <li><a href="schedule.html" data-i18n="nav.schedule">Schedule</a></li>
+          <li><a href="student-life.html" data-i18n="nav.life">Student Life</a></li>
+          <li><a href="dashboard.html" data-i18n="nav.dashboard">Dashboard</a></li>
+          <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <button class="icon-btn" id="langToggle" type="button" aria-label="Switch language" data-tip="AR / EN">AR</button>
+          <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch theme" data-tip="Dark / Light">☾</button>
+          <a class="btn btn-sm nav-cta" href="dashboard.html" data-i18n="nav.myDashboard">My Dashboard</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <!-- ============================== PAGE HEAD ============================= -->
+      <section class="page-head">
+        <div class="container">
+          <nav class="crumbs" aria-label="Breadcrumb">
+            <a href="index.html" data-i18n="nav.home">Home</a>
+            <span aria-hidden="true">/</span>
+            <span data-i18n="nav.departments">Departments</span>
+          </nav>
+          <span class="eyebrow" data-i18n="dept.eyebrow">Academic directory</span>
+          <h1 data-i18n="dept.title">Four departments. One campus.</h1>
+          <p data-i18n="dept.intro">Every program at CampusHub sits inside one of four departments. Filter by field, search by name, and open a department to see its programs, labs and career paths.</p>
+        </div>
+      </section>
+
+      <!-- ============================== FILTER BAR ============================ -->
+      <section class="dept-tools">
+        <div class="container dept-toolbar">
+          <label class="search" for="deptSearch">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <span class="sr-only" data-i18n="dept.searchLabel">Search departments</span>
+            <input type="search" id="deptSearch" placeholder="Search departments…" data-i18n-placeholder="dept.searchPlaceholder" autocomplete="off">
+          </label>
+
+          <div class="chips" id="deptFilters" role="group" aria-label="Filter by field">
+            <button class="chip" type="button" data-filter="all" aria-pressed="true" data-i18n="dept.filterAll">All</button>
+            <button class="chip" type="button" data-filter="technology" aria-pressed="false" data-i18n="dept.filterTech">Technology</button>
+            <button class="chip" type="button" data-filter="engineering" aria-pressed="false" data-i18n="dept.filterEng">Engineering</button>
+            <button class="chip" type="button" data-filter="business" aria-pressed="false" data-i18n="dept.filterBiz">Business</button>
+          </div>
+
+          <span class="dept-count" id="deptCount" aria-live="polite">4 / 4</span>
+        </div>
+      </section>
+
+      <!-- ============================ DEPARTMENT LIST ========================= -->
+      <section class="section tight">
+        <div class="container">
+          <div class="dept-list" id="deptGrid"></div>
+
+          <div class="empty-state" id="deptEmpty" hidden>
+            <span class="empty-icon" aria-hidden="true">🔍</span>
+            <h3 data-i18n="dept.emptyTitle">No department matches that search</h3>
+            <p data-i18n="dept.emptyText">Try a different word, or clear the filters to see all four departments again.</p>
+            <button class="btn btn-sm" type="button" id="deptReset" data-i18n="dept.reset">Clear filters</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== HOW TO CHOOSE ========================= -->
+      <section class="section tight">
+        <div class="container dept-notes">
+          <div class="reveal">
+            <span class="eyebrow" data-i18n="dept.chooseEyebrow">Before you apply</span>
+            <h2 data-i18n="dept.chooseTitle">How to choose a department</h2>
+            <ol class="steps mt-3">
+              <li>
+                <b data-i18n="dept.step1">Read the program list</b>
+                <span data-i18n="dept.step1Text">Each department page lists its programs, so you can see what you would actually study for four years.</span>
+              </li>
+              <li>
+                <b data-i18n="dept.step2">Compare the labs and tools</b>
+                <span data-i18n="dept.step2Text">Labs tell you what you will practise: networks, robotics, trading rooms or design studios.</span>
+              </li>
+              <li>
+                <b data-i18n="dept.step3">Check the career paths</b>
+                <span data-i18n="dept.step3Text">Look at where graduates work. If the jobs do not interest you, the program will not either.</span>
+              </li>
+            </ol>
+          </div>
+
+          <aside class="card card-body dept-aside reveal" data-delay="2">
+            <h3 data-i18n="dept.asideTitle">Not sure yet?</h3>
+            <p class="small" data-i18n="dept.asideText">You can change your mind. Most first-year courses are shared between departments, so switching after semester one costs you nothing.</p>
+            <ul class="list-dot">
+              <li data-i18n="dept.asidePoint1">Shared first-year foundation in maths and programming</li>
+              <li data-i18n="dept.asidePoint2">Free department switch before week six</li>
+              <li data-i18n="dept.asidePoint3">Academic advisor assigned from day one</li>
+            </ul>
+            <p class="small">
+              <span data-i18n="dept.asideNote">Full rules are in the</span>
+              <a class="link-inline" href="contact.html" data-i18n="dept.asideLink">student handbook request form</a>.
+            </p>
+            <a class="btn btn-sm" href="contact.html" data-i18n="common.talkToUs">Talk to an advisor</a>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ============================== DETAIL MODAL ========================= -->
+      <div class="modal" id="deptModal" role="dialog" aria-modal="true" aria-labelledby="deptModalTitle" aria-hidden="true">
+        <div class="modal-card card">
+          <div class="modal-head">
+            <div>
+              <span class="badge accent" id="deptModalTag">Technology</span>
+              <h2 id="deptModalTitle">Computer Science</h2>
+            </div>
+            <button class="modal-close" type="button" data-close-modal aria-label="Close">✕</button>
+          </div>
+          <div class="modal-body">
+            <div class="modal-media"><img id="deptModalImg" src="images/dept-cs.svg" alt=""></div>
+            <p id="deptModalText"></p>
+            <div class="modal-facts" id="deptModalFacts"></div>
+            <h4 data-i18n="dept.programsLabel">Programs</h4>
+            <div class="dept-programs" id="deptModalPrograms"></div>
+            <div class="row">
+              <a class="btn btn-sm" href="courses.html" data-i18n="common.viewCourses">View courses</a>
+              <a class="btn btn-sm btn-ghost" href="contact.html" data-i18n="common.applyNow">Apply now</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col footer-brand">
+            <a class="brand" href="index.html">
+              <img src="images/logo.svg" alt="CampusHub logo">
+              <span>CampusHub<small data-i18n="brand.tagline">Student Portal</small></span>
+            </a>
+            <p data-i18n="footer.about">Your University. Your Journey. Your Future. A bilingual student portal built with HTML, CSS and vanilla JavaScript.</p>
+            <div class="social">
+              <a href="https://github.com/mohamed68-code" target="_blank" rel="noopener noreferrer" aria-label="CampusHub on GitHub">GH</a>
+              <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="CampusHub on LinkedIn">in</a>
+              <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="CampusHub on YouTube">YT</a>
+            </div>
+          </div>
+
+          <div class="footer-col">
+            <h4 data-i18n="footer.explore">Explore</h4>
+            <ul>
+              <li><a href="departments.html" data-i18n="nav.departments">Departments</a></li>
+              <li><a href="courses.html" data-i18n="nav.courses">Courses</a></li>
+              <li><a href="schedule.html" data-i18n="nav.schedule">Schedule</a></li>
+              <li><a href="student-life.html" data-i18n="nav.life">Student Life</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h5 data-i18n="footer.student">Student</h5>
+            <ul>
+              <li><a href="dashboard.html" data-i18n="nav.dashboard">Dashboard</a></li>
+              <li><a href="dashboard.html#gpa" data-i18n="footer.gpa">GPA calculator</a></li>
+              <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
+              <li><a href="student-life.html#events" data-i18n="footer.events">Events</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col newsletter-col">
+            <h6 data-i18n="footer.newsletter">Newsletter</h6>
+            <p class="small" data-i18n="footer.newsletterText">Campus news, deadlines and events — once a week, no spam.</p>
+            <form class="newsletter" id="newsletterForm" novalidate>
+              <label class="sr-only" for="newsletterEmail" data-i18n="footer.emailLabel">Email address</label>
+              <input type="email" id="newsletterEmail" name="newsletterEmail" placeholder="you@university.edu" required>
+              <button class="btn btn-sm" type="submit" data-i18n="footer.subscribe">Subscribe</button>
+            </form>
+            <p class="hint" data-i18n="footer.newsletterHint">Demo only — nothing is sent to a server.</p>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>© <span id="year">2026</span> CampusHub — <span data-i18n="footer.rights">All rights reserved.</span></span>
+          <nav aria-label="Footer navigation">
+            <a href="contact.html" data-i18n="footer.privacy">Privacy</a>
+            <a href="contact.html" data-i18n="footer.terms">Terms</a>
+            <a href="student-life.html" data-i18n="footer.accessibility">Accessibility</a>
+          </nav>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/courses.js"></script>
+  <script src="js/assistant.js"></script>
+</body>
+</html>

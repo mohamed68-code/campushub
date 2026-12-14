@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CampusHub — Your University. Your Journey. Your Future.</title>
+  <meta name="description" content="CampusHub is a premium bilingual university student portal: departments, courses, schedule, student life, dashboard and Campus AI assistant.">
+  <meta name="author" content="Mohamed Esam, Nouredin Negm, Mahmoud Eldamaty, Mohamed Reda">
+  <meta name="keywords" content="CampusHub, university, student portal, courses, GPA calculator, Campus AI">
+  <meta name="theme-color" content="#08090D">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="CampusHub — Your University. Your Journey. Your Future.">
+  <meta property="og:description" content="A premium bilingual student portal: departments, courses, schedule, dashboard and an AI-style campus assistant.">
+  <meta property="og:image" content="images/og-cover.svg">
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/home.css">
+
+  <!-- theme.js and language.js run before the page paints so the stored theme and language never flash -->
+  <script src="js/theme.js"></script>
+  <script src="js/language.js"></script>
+</head>
+<body data-page="home">
+  <div class="aurora" aria-hidden="true"></div>
+  <div class="grid-lines" aria-hidden="true"></div>
+  <canvas id="particles" aria-hidden="true"></canvas>
+
+  <div class="page-shell">
+    <!-- ============================ HEADER / NAV ============================ -->
+    <header class="site-header">
+      <nav class="nav container" aria-label="Main navigation">
+        <a class="brand" href="index.html">
+          <img src="images/logo.svg" alt="CampusHub logo">
+          <span>CampusHub<small data-i18n="brand.tagline">Student Portal</small></span>
+        </a>
+
+        <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+          <li><a href="departments.html" data-i18n="nav.departments">Departments</a></li>
+          <li><a href="courses.html" data-i18n="nav.courses">Courses</a></li>
+          <li><a href="schedule.html" data-i18n="nav.schedule">Schedule</a></li>
+          <li><a href="student-life.html" data-i18n="nav.life">Student Life</a></li>
+          <li><a href="dashboard.html" data-i18n="nav.dashboard">Dashboard</a></li>
+          <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <button class="icon-btn" id="langToggle" type="button" aria-label="Switch language" data-tip="AR / EN">AR</button>
+          <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch theme" data-tip="Dark / Light">☾</button>
+          <a class="btn btn-sm nav-cta" href="dashboard.html" data-i18n="nav.myDashboard">My Dashboard</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <!-- ================================ HERO ================================ -->
+      <section class="hero">
+        <div class="container hero-inner">
+          <div class="hero-copy">
+            <span class="hero-badge">
+              <b data-i18n="home.badgeTag">New</b>
+              <span data-i18n="home.badge">Campus AI is live — your personal university guide</span>
+            </span>
+
+            <h1 class="hero-title" id="heroTitle">
+              <span data-i18n="home.title1">Your University.</span><br>
+              <span class="gradient-text" data-i18n="home.title2">Your Journey.</span><br>
+              <span data-i18n="home.title3">Your Future.</span>
+            </h1>
+
+            <p class="hero-text" data-i18n="home.heroText">
+              CampusHub brings your departments, courses, weekly schedule, student life and academic progress
+              into one smooth, bilingual platform — built for students who want to move fast and stay organised.
+            </p>
+
+            <div class="hero-actions">
+              <a class="btn magnetic" href="contact.html" data-i18n="common.getStarted">Get Started</a>
+              <a class="btn btn-ghost magnetic" href="courses.html" data-i18n="common.exploreCourses">Explore Courses</a>
+            </div>
+
+            <div class="hero-stats">
+              <div class="stat">
+                <span class="stat-num" data-count="4200" data-suffix="+">0</span>
+                <span class="stat-label" data-i18n="home.statStudents">Active students</span>
+              </div>
+              <div class="stat">
+                <span class="stat-num" data-count="128" data-suffix="">0</span>
+                <span class="stat-label" data-i18n="home.statCourses">Courses offered</span>
+              </div>
+              <div class="stat">
+                <span class="stat-num" data-count="24" data-suffix="">0</span>
+                <span class="stat-label" data-i18n="home.statClubs">Student clubs</span>
+              </div>
+              <div class="stat">
+                <span class="stat-num" data-count="96" data-suffix="%">0</span>
+                <span class="stat-label" data-i18n="home.statSatisfaction">Student satisfaction</span>
+              </div>
+            </div>
+
+            <a class="scroll-hint" href="#about">
+              <i aria-hidden="true"></i>
+              <span data-i18n="home.scroll">Scroll to explore</span>
+            </a>
+          </div>
+
+          <!-- Real CSS 3D scene: every layer has its own translateZ and reacts to the mouse -->
+          <div class="hero-visual">
+            <div class="scene" id="heroScene" aria-hidden="true">
+              <div class="orb"></div>
+              <div class="orb-ring"></div>
+              <div class="orb-ring r2"></div>
+              <div class="orb-ring r3"></div>
+              <div class="shape cube"></div>
+              <div class="shape pyramid"></div>
+              <div class="shape ring"></div>
+              <div class="shape pill"></div>
+            </div>
+            <div class="hero-chip c1"><span class="dot"></span><span data-i18n="home.chip1">Campus AI online</span></div>
+            <div class="hero-chip c2">📚 <span data-i18n="home.chip2">128 courses</span></div>
+            <div class="hero-chip c3">🎓 <span data-i18n="home.chip3">GPA 3.62</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =============================== ABOUT =============================== -->
+      <section class="section" id="about">
+        <div class="container">
+          <div class="grid grid-2" style="align-items:center;">
+            <div class="stack reveal">
+              <span class="eyebrow" data-i18n="home.aboutEyebrow">Why CampusHub</span>
+              <h2 class="section-title" data-i18n="home.aboutTitle">One portal for the whole university day</h2>
+              <p data-i18n="home.aboutText">
+                Everything a student needs is two clicks away. No more hunting through PDFs, group chats and
+                five different systems — CampusHub keeps your courses, schedule and progress in one place.
+              </p>
+              <p class="small">
+                <span data-i18n="home.aboutNote">Built with pure</span>
+                <abbr title="HyperText Markup Language">HTML5</abbr>,
+                <abbr title="Cascading Style Sheets">CSS3</abbr>
+                <span data-i18n="home.aboutNote2">and vanilla JavaScript — no frameworks, no backend.</span>
+              </p>
+              <blockquote data-i18n="home.aboutQuote">"The best student portal is the one you never have to think about."</blockquote>
+              <ul class="list-check">
+                <li data-i18n="home.aboutPoint1">Bilingual from the first click — Arabic RTL and English LTR</li>
+                <li data-i18n="home.aboutPoint2">Dark and light themes that are remembered between visits</li>
+                <li data-i18n="home.aboutPoint3">Everything you do is saved locally, so nothing is lost on refresh</li>
+              </ul>
+              <div class="row">
+                <a class="btn btn-sm" href="departments.html" data-i18n="common.browseDepartments">Browse departments</a>
+                <a class="btn btn-sm btn-ghost" href="schedule.html" data-i18n="common.viewSchedule">View schedule</a>
+              </div>
+            </div>
+
+            <div class="grid reveal" data-delay="2" style="gap:16px;">
+              <div class="card glass card-body tilt">
+                <h3 data-i18n="home.feature1Title">Smart course catalog</h3>
+                <p class="small" data-i18n="home.feature1Text">Search, filter and enrol in seconds. Duplicate enrolments are blocked automatically.</p>
+              </div>
+              <div class="card glass card-body tilt">
+                <h3 data-i18n="home.feature2Title">GPA calculator</h3>
+                <p class="small" data-i18n="home.feature2Text">Weighted GPA on a 4.0 scale, calculated live and saved to your device.</p>
+              </div>
+              <div class="card glass card-body tilt">
+                <h3 data-i18n="home.feature3Title">Campus AI assistant</h3>
+                <p class="small" data-i18n="home.feature3Text">A guide that knows which page you are on and what to do next.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================ DEPARTMENTS ============================ -->
+      <section class="section tight">
+        <div class="container">
+          <div class="section-head center reveal">
+            <span class="eyebrow" data-i18n="home.deptEyebrow">Faculties</span>
+            <h2 class="section-title" data-i18n="home.deptTitle">Featured departments</h2>
+            <p class="section-sub" data-i18n="home.deptSub">Four departments, one campus. Pick the path that matches the way you think.</p>
+          </div>
+
+          <div class="grid grid-4">
+            <article class="card dept-card tilt reveal">
+              <div class="dept-media">
+                <span class="dept-tag" data-i18n="home.deptTagTech">Technology</span>
+                <img src="images/dept-cs.svg" alt="Computer Science department illustration">
+              </div>
+              <div class="card-body">
+                <h3 data-i18n="dept.csName">Computer Science</h3>
+                <p class="small" data-i18n="dept.csShort">Algorithms, AI and software engineering.</p>
+                <div class="dept-meta"><span data-i18n="home.deptStudents">1,240 students</span> · <span data-i18n="home.deptPrograms">6 programs</span></div>
+                <a class="btn btn-sm btn-soft" href="departments.html" data-i18n="common.details">Details</a>
+              </div>
+            </article>
+
+            <article class="card dept-card tilt reveal" data-delay="1">
+              <div class="dept-media">
+                <span class="dept-tag" data-i18n="home.deptTagTech">Technology</span>
+                <img src="images/dept-it.svg" alt="Information Technology department illustration">
+              </div>
+              <div class="card-body">
+                <h3 data-i18n="dept.itName">Information Technology</h3>
+                <p class="small" data-i18n="dept.itShort">Networks, systems and cloud infrastructure.</p>
+                <div class="dept-meta"><span data-i18n="home.deptStudents2">980 students</span> · <span data-i18n="home.deptPrograms2">5 programs</span></div>
+                <a class="btn btn-sm btn-soft" href="departments.html" data-i18n="common.details">Details</a>
+              </div>
+            </article>
+
+            <article class="card dept-card tilt reveal" data-delay="2">
+              <div class="dept-media">
+                <span class="dept-tag" data-i18n="home.deptTagEng">Engineering</span>
+                <img src="images/dept-eng.svg" alt="Engineering department illustration">
+              </div>
+              <div class="card-body">
+                <h3 data-i18n="dept.engName">Engineering</h3>
+                <p class="small" data-i18n="dept.engShort">Design, build and test real systems.</p>
+                <div class="dept-meta"><span data-i18n="home.deptStudents3">1,510 students</span> · <span data-i18n="home.deptPrograms3">7 programs</span></div>
+                <a class="btn btn-sm btn-soft" href="departments.html" data-i18n="common.details">Details</a>
+              </div>
+            </article>
+
+            <article class="card dept-card tilt reveal" data-delay="3">
+              <div class="dept-media">
+                <span class="dept-tag" data-i18n="home.deptTagBiz">Business</span>
+                <img src="images/dept-biz.svg" alt="Business administration department illustration">
+              </div>
+              <div class="card-body">
+                <h3 data-i18n="dept.bizName">Business Administration</h3>
+                <p class="small" data-i18n="dept.bizShort">Strategy, finance and entrepreneurship.</p>
+                <div class="dept-meta"><span data-i18n="home.deptStudents4">1,120 students</span> · <span data-i18n="home.deptPrograms4">4 programs</span></div>
+                <a class="btn btn-sm btn-soft" href="departments.html" data-i18n="common.details">Details</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== COURSES ============================== -->
+      <section class="section tight">
+        <div class="container">
+          <div class="spread reveal" style="margin-block-end:var(--s-5);">
+            <div class="section-head" style="margin:0;">
+              <span class="eyebrow" data-i18n="home.coursesEyebrow">Catalog</span>
+              <h2 class="section-title" data-i18n="home.coursesTitle">Popular courses this term</h2>
+            </div>
+            <a class="btn btn-ghost btn-sm" href="courses.html" data-i18n="common.viewAllCourses">View all courses</a>
+          </div>
+
+          <div class="grid grid-3">
+            <article class="card course-card reveal">
+              <div class="card-body">
+                <div class="course-top">
+                  <div>
+                    <span class="course-code">CS-301</span>
+                    <h3 class="course-title" data-i18n="course.webTitle">Web Development</h3>
+                  </div>
+                  <span class="course-icon" aria-hidden="true">🌐</span>
+                </div>
+                <p class="course-desc small" data-i18n="course.webShort">Build responsive, accessible interfaces with modern HTML, CSS and JavaScript.</p>
+                <div class="course-meta">
+                  <span>⏱ <span data-i18n="common.credits">3 credits</span></span>
+                  <span>👥 <span data-i18n="course.levelBeginner">Beginner</span></span>
+                </div>
+              </div>
+              <div class="course-foot">
+                <span class="badge accent" data-i18n="course.mostPopular">Most popular</span>
+                <a class="btn btn-sm" href="courses.html" data-i18n="common.enroll">Enroll</a>
+              </div>
+            </article>
+
+            <article class="card course-card reveal" data-delay="1">
+              <div class="card-body">
+                <div class="course-top">
+                  <div>
+                    <span class="course-code">CS-410</span>
+                    <h3 class="course-title" data-i18n="course.aiTitle">Artificial Intelligence</h3>
+                  </div>
+                  <span class="course-icon" aria-hidden="true">🤖</span>
+                </div>
+                <p class="course-desc small" data-i18n="course.aiShort">Search, learning and the foundations behind modern intelligent systems.</p>
+                <div class="course-meta">
+                  <span>⏱ <span data-i18n="common.credits">3 credits</span></span>
+                  <span>👥 <span data-i18n="course.levelAdvanced">Advanced</span></span>
+                </div>
+              </div>
+              <div class="course-foot">
+                <span class="badge" data-i18n="home.newThisTerm">New this term</span>
+                <a class="btn btn-sm" href="courses.html" data-i18n="common.enroll">Enroll</a>
+              </div>
+            </article>
+
+            <article class="card course-card reveal" data-delay="2">
+              <div class="card-body">
+                <div class="course-top">
+                  <div>
+                    <span class="course-code">CS-220</span>
+                    <h3 class="course-title" data-i18n="course.dbTitle">Database Systems</h3>
+                  </div>
+                  <span class="course-icon" aria-hidden="true">🗄️</span>
+                </div>
+                <p class="course-desc small" data-i18n="course.dbShort">Design relational schemas and write confident SQL queries.</p>
+                <div class="course-meta">
+                  <span>⏱ <span data-i18n="common.credits">3 credits</span></span>
+                  <span>👥 <span data-i18n="course.levelIntermediate">Intermediate</span></span>
+                </div>
+              </div>
+              <div class="course-foot">
+                <span class="badge ok" data-i18n="home.coreCourse">Core course</span>
+                <a class="btn btn-sm" href="courses.html" data-i18n="common.enroll">Enroll</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- =============================== EVENTS ============================== -->
+      <section class="section tight">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="eyebrow" data-i18n="home.eventsEyebrow">What's next</span>
+            <h2 class="section-title" data-i18n="home.eventsTitle">Upcoming events</h2>
+            <p class="section-sub" data-i18n="home.eventsSub">Workshops, hackathons and career days — all in one calendar.</p>
+          </div>
+
+          <div class="grid grid-3">
+            <article class="card event-card reveal">
+              <div class="event-date"><b>18</b><span data-i18n="month.dec">Dec</span></div>
+              <div class="event-body">
+                <span class="badge accent" data-i18n="home.eventTagSummit">Summit</span>
+                <h4 data-i18n="event.aiSummit">AI &amp; Data Summit</h4>
+                <p class="small" data-i18n="event.aiSummitSub">Main hall · 10:00 AM</p>
+              </div>
+            </article>
+
+            <article class="card event-card reveal" data-delay="1">
+              <div class="event-date"><b>21</b><span data-i18n="month.dec">Dec</span></div>
+              <div class="event-body">
+                <span class="badge" data-i18n="home.eventTagHack">Hackathon</span>
+                <h4 data-i18n="event.hackathon">48-Hour Campus Hackathon</h4>
+                <p class="small" data-i18n="event.hackathonSub">Innovation lab · 9:00 AM</p>
+              </div>
+            </article>
+
+            <article class="card event-card reveal" data-delay="2">
+              <div class="event-date"><b>27</b><span data-i18n="month.dec">Dec</span></div>
+              <div class="event-body">
+                <span class="badge ok" data-i18n="home.eventTagCareer">Career</span>
+                <h4 data-i18n="event.careerDay">Career Day &amp; Internships</h4>
+                <p class="small" data-i18n="event.careerDaySub">Conference centre · 11:00 AM</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="row mt-3 reveal">
+            <a class="btn btn-ghost btn-sm" href="student-life.html" data-i18n="common.seeStudentLife">See student life</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================ TESTIMONIALS =========================== -->
+      <section class="section tight">
+        <div class="container">
+          <div class="section-head center reveal">
+            <span class="eyebrow" data-i18n="home.testiEyebrow">Students</span>
+            <h2 class="section-title" data-i18n="home.testiTitle">Loved by students</h2>
+          </div>
+          <div class="grid grid-3">
+            <article class="card glass quote-card reveal">
+              <div class="stars" aria-label="5 out of 5">★★★★★</div>
+              <p data-i18n="home.testi1">"I enrolled in three courses and calculated my GPA in under two minutes. It feels like a product, not a university page."</p>
+              <div class="quote-person">
+                <span class="quote-avatar">SA</span>
+                <div><b data-i18n="home.testi1Name">Sara Ahmed</b><span data-i18n="home.testi1Role">3rd year, Computer Science</span></div>
+              </div>
+            </article>
+            <article class="card glass quote-card reveal" data-delay="1">
+              <div class="stars" aria-label="5 out of 5">★★★★★</div>
+              <p data-i18n="home.testi2">"The Arabic version is just as good as the English one — and the dark theme is genuinely beautiful."</p>
+              <div class="quote-person">
+                <span class="quote-avatar">YK</span>
+                <div><b data-i18n="home.testi2Name">Youssef Kamal</b><span data-i18n="home.testi2Role">2nd year, Information Technology</span></div>
+              </div>
+            </article>
+            <article class="card glass quote-card reveal" data-delay="2">
+              <div class="stars" aria-label="5 out of 5">★★★★★</div>
+              <p data-i18n="home.testi3">"Campus AI told me exactly where to go next on every page. I never had to ask anyone."</p>
+              <div class="quote-person">
+                <span class="quote-avatar">MH</span>
+                <div><b data-i18n="home.testi3Name">Mariam Hassan</b><span data-i18n="home.testi3Role">1st year, Business Administration</span></div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================ TEAM =============================== -->
+      <section class="section tight" id="team">
+        <div class="container">
+          <div class="section-head center reveal">
+            <span class="eyebrow" data-i18n="home.teamEyebrow">The team</span>
+            <h2 class="section-title" data-i18n="home.teamTitle">Built by four students</h2>
+            <p class="section-sub" data-i18n="home.teamSub">Web Technology course project — design, front-end and content by the team below.</p>
+          </div>
+          <div class="grid grid-4">
+            <article class="card team-card reveal">
+              <div class="team-avatar"><img src="images/team-mohamed-esam.svg" alt="Portrait of Mohamed Esam"></div>
+              <div>
+                <h3>Mohamed Esam</h3>
+                <p class="team-role" data-i18n="team.roleLead">Team lead &amp; front-end</p>
+              </div>
+              <p class="small" data-i18n="team.esamBio">Design system, home page and the 3D hero scene.</p>
+              <div class="team-social">
+                <a href="https://github.com/mohamed68-code" target="_blank" rel="noopener noreferrer" aria-label="Mohamed Esam on GitHub">GH</a>
+                <a href="mailto:eng.mohamedsalama68@gmail.com" aria-label="Email Mohamed Esam">@</a>
+              </div>
+            </article>
+
+            <article class="card team-card reveal" data-delay="1">
+              <div class="team-avatar"><img src="images/team-nouredin-negm.svg" alt="Portrait of Nouredin Negm"></div>
+              <div>
+                <h3>Nouredin Negm</h3>
+                <p class="team-role" data-i18n="team.roleJs">JavaScript &amp; data</p>
+              </div>
+              <p class="small" data-i18n="team.negmBio">Course catalog logic, filtering and LocalStorage.</p>
+              <div class="team-social">
+                <a href="https://github.com/mohamed68-code" target="_blank" rel="noopener noreferrer" aria-label="Nouredin Negm on GitHub">GH</a>
+                <a href="contact.html" aria-label="Contact Nouredin Negm">@</a>
+              </div>
+            </article>
+
+            <article class="card team-card reveal" data-delay="2">
+              <div class="team-avatar"><img src="images/team-mahmoud-eldamaty.svg" alt="Portrait of Mahmoud Eldamaty"></div>
+              <div>
+                <h3>Mahmoud Eldamaty</h3>
+                <p class="team-role" data-i18n="team.roleUi">UI &amp; accessibility</p>
+              </div>
+              <p class="small" data-i18n="team.damatyBio">Forms, validation, responsive layout and RTL support.</p>
+              <div class="team-social">
+                <a href="https://github.com/mohamed68-code" target="_blank" rel="noopener noreferrer" aria-label="Mahmoud Eldamaty on GitHub">GH</a>
+                <a href="contact.html" aria-label="Contact Mahmoud Eldamaty">@</a>
+              </div>
+            </article>
+
+            <article class="card team-card reveal" data-delay="3">
+              <div class="team-avatar"><img src="images/team-mohamed-reda.svg" alt="Portrait of Mohamed Reda"></div>
+              <div>
+                <h3>Mohamed Reda</h3>
+                <p class="team-role" data-i18n="team.roleContent">Content &amp; QA</p>
+              </div>
+              <p class="small" data-i18n="team.redaBio">Bilingual copy, schedule tables and testing every page.</p>
+              <div class="team-social">
+                <a href="https://github.com/mohamed68-code" target="_blank" rel="noopener noreferrer" aria-label="Mohamed Reda on GitHub">GH</a>
+                <a href="contact.html" aria-label="Contact Mohamed Reda">@</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- =============================== CTA ================================= -->
+      <section class="section tight">
+        <div class="container">
+          <div class="cta-band reveal">
+            <h2 data-i18n="home.ctaTitle">Ready to start your semester the smart way?</h2>
+            <p data-i18n="home.ctaText">Create your student profile, enrol in your first courses and let Campus AI guide the rest.</p>
+            <a class="btn" href="contact.html" data-i18n="home.ctaButton">Create your account</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- =============================== FOOTER =============================== -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col footer-brand">
+            <a class="brand" href="index.html">
+              <img src="images/logo.svg" alt="CampusHub logo">
+              <span>CampusHub<small data-i18n="brand.tagline">Student Portal</small></span>
+            </a>
+            <p data-i18n="footer.about">Your University. Your Journey. Your Future. A bilingual student portal built with HTML, CSS and vanilla JavaScript.</p>
+            <div class="social">
+              <a href="https://github.com/mohamed68-code" target="_blank" rel="noopener noreferrer" aria-label="CampusHub on GitHub">GH</a>
+              <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="CampusHub on LinkedIn">in</a>
+              <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="CampusHub on YouTube">YT</a>
+            </div>
+          </div>
+
+          <div class="footer-col">
+            <h4 data-i18n="footer.explore">Explore</h4>
+            <ul>
+              <li><a href="departments.html" data-i18n="nav.departments">Departments</a></li>
+              <li><a href="courses.html" data-i18n="nav.courses">Courses</a></li>
+              <li><a href="schedule.html" data-i18n="nav.schedule">Schedule</a></li>
+              <li><a href="student-life.html" data-i18n="nav.life">Student Life</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h5 data-i18n="footer.student">Student</h5>
+            <ul>
+              <li><a href="dashboard.html" data-i18n="nav.dashboard">Dashboard</a></li>
+              <li><a href="dashboard.html#gpa" data-i18n="footer.gpa">GPA calculator</a></li>
+              <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
+              <li><a href="student-life.html#events" data-i18n="footer.events">Events</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col newsletter-col">
+            <h6 data-i18n="footer.newsletter">Newsletter</h6>
+            <p class="small" data-i18n="footer.newsletterText">Campus news, deadlines and events — once a week, no spam.</p>
+            <form class="newsletter" id="newsletterForm" novalidate>
+              <label class="sr-only" for="newsletterEmail" data-i18n="footer.emailLabel">Email address</label>
+              <input type="email" id="newsletterEmail" name="newsletterEmail" placeholder="you@university.edu" required>
+              <button class="btn btn-sm" type="submit" data-i18n="footer.subscribe">Subscribe</button>
+            </form>
+            <p class="hint" data-i18n="footer.newsletterHint">Demo only — nothing is sent to a server.</p>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>© <span id="year">2026</span> CampusHub — <span data-i18n="footer.rights">All rights reserved.</span></span>
+          <nav aria-label="Footer navigation">
+            <a href="contact.html" data-i18n="footer.privacy">Privacy</a>
+            <a href="contact.html" data-i18n="footer.terms">Terms</a>
+            <a href="student-life.html" data-i18n="footer.accessibility">Accessibility</a>
+          </nav>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/assistant.js"></script>
+</body>
+</html>

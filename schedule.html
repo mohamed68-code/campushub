@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Schedule — CampusHub</title>
+  <meta name="description" content="The CampusHub weekly timetable and midterm examination schedule, with today highlighted automatically.">
+  <meta name="author" content="Mohamed Esam, Nouredin Negm, Mahmoud Eldamaty, Mohamed Reda">
+  <meta name="theme-color" content="#08090D">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Schedule — CampusHub">
+  <meta property="og:description" content="The CampusHub weekly timetable and midterm examination schedule, with today highlighted automatically.">
+  <meta property="og:image" content="images/og-cover.svg">
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/schedule.css">
+
+  <!-- theme.js and language.js run before the page paints so the stored theme and language never flash -->
+  <script src="js/theme.js"></script>
+  <script src="js/language.js"></script>
+</head>
+<body data-page="schedule">
+  <div class="aurora" aria-hidden="true"></div>
+  <div class="grid-lines" aria-hidden="true"></div>
+  <canvas id="particles" aria-hidden="true"></canvas>
+
+  <div class="page-shell">
+    <header class="site-header">
+      <nav class="nav container" aria-label="Main navigation">
+        <a class="brand" href="index.html">
+          <img src="images/logo.svg" alt="CampusHub logo">
+          <span>CampusHub<small data-i18n="brand.tagline">Student Portal</small></span>
+        </a>
+
+        <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+          <li><a href="departments.html" data-i18n="nav.departments">Departments</a></li>
+          <li><a href="courses.html" data-i18n="nav.courses">Courses</a></li>
+          <li><a href="schedule.html" data-i18n="nav.schedule">Schedule</a></li>
+          <li><a href="student-life.html" data-i18n="nav.life">Student Life</a></li>
+          <li><a href="dashboard.html" data-i18n="nav.dashboard">Dashboard</a></li>
+          <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <button class="icon-btn" id="langToggle" type="button" aria-label="Switch language" data-tip="AR / EN">AR</button>
+          <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch theme" data-tip="Dark / Light">☾</button>
+          <a class="btn btn-sm nav-cta" href="dashboard.html" data-i18n="nav.myDashboard">My Dashboard</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <!-- ============================== PAGE HEAD ============================= -->
+      <section class="page-head">
+        <div class="container sched-head">
+          <div>
+            <nav class="crumbs" aria-label="Breadcrumb">
+              <a href="index.html" data-i18n="nav.home">Home</a>
+              <span aria-hidden="true">/</span>
+              <span data-i18n="nav.schedule">Schedule</span>
+            </nav>
+            <span class="eyebrow" data-i18n="sched.eyebrow">Timetable</span>
+            <h1 data-i18n="sched.title">Your week, hour by hour</h1>
+            <p data-i18n="sched.intro">The full weekly timetable for semester one, plus the exam calendar. Today's column is highlighted automatically, and the next class card updates as the day goes on.</p>
+          </div>
+          <div class="sched-meta">
+            <div><b data-i18n="sched.semester">Semester 1</b><span data-i18n="sched.year">2026 / 2027</span></div>
+            <div><b>5</b><span data-i18n="sched.days">teaching days</span></div>
+            <div><b>7</b><span data-i18n="sched.coursesCount">courses</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== TIMETABLE ============================= -->
+      <section class="section tight">
+        <div class="container sched-layout">
+          <div class="sched-main">
+            <div class="sched-bar">
+              <h2 data-i18n="sched.weekly">Weekly class schedule</h2>
+              <div class="legend">
+                <span><i style="background:var(--purple)"></i> <span data-i18n="sched.legendLecture">Lecture</span></span>
+                <span><i style="background:var(--blue)"></i> <span data-i18n="sched.legendLab">Lab / practical</span></span>
+                <span><i style="background:var(--warn)"></i> <span data-i18n="sched.legendToday">Today</span></span>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table timetable" id="timetable">
+                <caption data-i18n="sched.caption">Computer Science — level 3 — group A. Rooms are in the main campus building.</caption>
+                <thead>
+                  <tr>
+                    <th scope="col" rowspan="2" class="time-col" data-i18n="sched.time">Time</th>
+                    <th scope="colgroup" colspan="5" class="days-col" data-i18n="sched.weekdays">Weekdays</th>
+                  </tr>
+                  <tr>
+                    <th scope="col" data-day="0" data-i18n="day.sun">Sunday</th>
+                    <th scope="col" data-day="1" data-i18n="day.mon">Monday</th>
+                    <th scope="col" data-day="2" data-i18n="day.tue">Tuesday</th>
+                    <th scope="col" data-day="3" data-i18n="day.wed">Wednesday</th>
+                    <th scope="col" data-day="4" data-i18n="day.thu">Thursday</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">08:00 – 09:30</th>
+                    <td data-day="0" data-start="08:00" data-end="09:30">
+                      <span class="slot"><b>CS-301 · <span data-i18n="course.webTitle">Web Development</span></b><span class="room"><span data-i18n="sched.room">Room</span> A2</span></span>
+                    </td>
+                    <td data-day="1" data-start="08:00" data-end="09:30">
+                      <span class="slot"><b>CS-410 · <span data-i18n="course.aiTitle">Artificial Intelligence</span></b><span class="room"><span data-i18n="sched.room">Room</span> C3</span></span>
+                    </td>
+                    <td data-day="2" data-start="08:00" data-end="09:30">
+                      <span class="slot"><b>CS-101 · <span data-i18n="course.progTitle">Programming Fundamentals</span></b><span class="room"><span data-i18n="sched.room">Room</span> A1</span></span>
+                    </td>
+                    <td data-day="3" class="lab" data-start="08:00" data-end="11:00" rowspan="2">
+                      <span class="slot"><b>CS-220 · <span data-i18n="sched.dbLab">Database Lab</span></b><span class="room"><span data-i18n="sched.lab">Lab</span> B3 · 3h</span></span>
+                    </td>
+                    <td data-day="4" class="is-empty" data-i18n="sched.free">Free</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">09:30 – 11:00</th>
+                    <td data-day="0" data-start="09:30" data-end="11:00">
+                      <span class="slot"><b>CS-220 · <span data-i18n="course.dbTitle">Database Systems</span></b><span class="room"><span data-i18n="sched.room">Room</span> B1</span></span>
+                    </td>
+                    <td data-day="1" class="lab" data-start="09:30" data-end="12:30" rowspan="2">
+                      <span class="slot"><b>CS-410 · <span data-i18n="sched.aiLab">AI Lab</span></b><span class="room"><span data-i18n="sched.lab">Lab</span> D1 · 3h</span></span>
+                    </td>
+                    <td data-day="2" class="is-empty" data-i18n="sched.free">Free</td>
+                    <td data-day="4" class="lab" data-start="09:30" data-end="11:00">
+                      <span class="slot"><b>CS-101 · <span data-i18n="sched.progLab">Programming Lab</span></b><span data-i18n="sched.lab">Lab</span> A1</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">11:00 – 12:30</th>
+                    <td data-day="0" class="is-empty" data-i18n="sched.free">Free</td>
+                    <td data-day="2" data-start="11:00" data-end="12:30">
+                      <span class="slot"><b>MTH-201 · <span data-i18n="sched.discrete">Discrete Mathematics</span></b><span class="room"><span data-i18n="sched.room">Room</span> A3</span></span>
+                    </td>
+                    <td data-day="3" class="is-empty" data-i18n="sched.free">Free</td>
+                    <td data-day="4" data-start="11:00" data-end="12:30">
+                      <span class="slot"><b>PE-100 · <span data-i18n="sched.sports">Sports &amp; Wellbeing</span></b><span class="room"><span data-i18n="sched.field">Field</span> 2</span></span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">12:30 – 13:30</th>
+                    <td class="break" colspan="5" data-i18n="sched.break">Lunch break — all students</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">13:30 – 15:00</th>
+                    <td data-day="0" class="is-empty" data-i18n="sched.free">Free</td>
+                    <td data-day="1" data-start="13:30" data-end="15:00">
+                      <span class="slot"><b>IT-210 · <span data-i18n="course.netTitle">Computer Networks</span></b><span class="room"><span data-i18n="sched.room">Room</span> B2</span></span>
+                    </td>
+                    <td data-day="2" class="is-empty" data-i18n="sched.free">Free</td>
+                    <td data-day="3" data-start="13:30" data-end="15:00">
+                      <span class="slot"><b>BUS-110 · <span data-i18n="sched.entrepreneurship">Entrepreneurship</span></b><span class="room"><span data-i18n="sched.room">Room</span> F1</span></span>
+                    </td>
+                    <td data-day="4" class="is-empty" data-i18n="sched.free">Free</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">15:00 – 16:30</th>
+                    <td data-day="0" class="is-empty" data-i18n="sched.free">Free</td>
+                    <td data-day="1" class="is-empty" data-i18n="sched.free">Free</td>
+                    <td data-day="2" data-start="15:00" data-end="16:30">
+                      <span class="slot"><b>ENG-150 · <span data-i18n="sched.writing">Technical Writing</span></b><span class="room"><span data-i18n="sched.room">Room</span> E2</span></span>
+                    </td>
+                    <td data-day="3" class="is-empty" data-i18n="sched.free">Free</td>
+                    <td data-day="4" class="is-empty" data-i18n="sched.free">Free</td>
+                  </tr>
+                </tbody>
+                <tfoot>
+                  <tr>
+                    <td colspan="6" data-i18n="sched.footNote">Rows with a two-hour cell are lab blocks. Hover any cell to see it highlighted; the today column is marked with a coloured header.</td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </div>
+
+          <!-- Side column: next class + tips -->
+          <aside class="sched-side">
+            <div class="next-class card">
+              <span class="eyebrow" data-i18n="sched.nextEyebrow">Up next</span>
+              <div id="nextClass">
+                <b id="nextClassName">CS-301 · Web Development</b>
+                <p class="small" id="nextClassMeta">Sunday · 08:00 – 09:30 · Room A2</p>
+              </div>
+              <div class="next-count" id="nextCount" aria-live="polite">—</div>
+              <a class="btn btn-sm btn-ghost btn-block" href="courses.html" data-i18n="common.viewCourses">View courses</a>
+            </div>
+
+            <div class="card card-body">
+              <h3 data-i18n="sched.tipsTitle">Reading the timetable</h3>
+              <ul class="list-dot">
+                <li data-i18n="sched.tip1">Cells marked Lab are three-hour practical blocks.</li>
+                <li data-i18n="sched.tip2">A blank cell means no scheduled class — use it for study groups.</li>
+                <li data-i18n="sched.tip3">The exam table below is separate from the weekly grid.</li>
+              </ul>
+            </div>
+
+            <div class="card card-body">
+              <h3 data-i18n="sched.actionsTitle">Quick actions</h3>
+              <div class="stack">
+                <a class="btn btn-sm btn-soft" href="dashboard.html#gpa" data-i18n="footer.gpa">GPA calculator</a>
+                <a class="btn btn-sm btn-soft" href="student-life.html#events" data-i18n="footer.events">Campus events</a>
+                <a class="btn btn-sm btn-soft" href="contact.html" data-i18n="common.talkToUs">Talk to an advisor</a>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ================================ EXAMS ============================== -->
+      <section class="section tight" id="exams">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="eyebrow" data-i18n="sched.examsEyebrow">Assessment</span>
+            <h2 class="section-title" data-i18n="sched.examsTitle">Examination schedule</h2>
+            <p class="section-sub" data-i18n="sched.examsSub">Midterm week, December 2026. Arrive fifteen minutes early with your student ID.</p>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table exams">
+              <caption data-i18n="sched.examsCaption">Midterm examinations — December 2026</caption>
+              <thead>
+                <tr>
+                  <th scope="col" rowspan="2" data-i18n="sched.date">Date</th>
+                  <th scope="colgroup" colspan="3" data-i18n="sched.midterm">Midterm week</th>
+                  <th scope="col" rowspan="2" data-i18n="sched.hall">Hall</th>
+                </tr>
+                <tr>
+                  <th scope="col" data-i18n="sched.course">Course</th>
+                  <th scope="col" data-i18n="sched.start">Start</th>
+                  <th scope="col" data-i18n="sched.type">Type</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="rowgroup" rowspan="2">20 <span data-i18n="month.dec">Dec</span></th>
+                  <td>CS-301 · <span data-i18n="course.webTitle">Web Development</span></td>
+                  <td>09:00</td>
+                  <td><span class="badge">Written</span></td>
+                  <td>B1</td>
+                </tr>
+                <tr>
+                  <td>CS-220 · <span data-i18n="course.dbTitle">Database Systems</span></td>
+                  <td>11:30</td>
+                  <td><span class="badge">Written</span></td>
+                  <td>B1</td>
+                </tr>
+                <tr>
+                  <th scope="row">22 <span data-i18n="month.dec">Dec</span></th>
+                  <td>CS-410 · <span data-i18n="course.aiTitle">Artificial Intelligence</span></td>
+                  <td>09:00</td>
+                  <td><span class="badge accent">Project</span></td>
+                  <td>C3</td>
+                </tr>
+                <tr>
+                  <th scope="row">24 <span data-i18n="month.dec">Dec</span></th>
+                  <td>MTH-201 · <span data-i18n="sched.discrete">Discrete Mathematics</span></td>
+                  <td>09:00</td>
+                  <td><span class="badge">Written</span></td>
+                  <td>A3</td>
+                </tr>
+                <tr>
+                  <th scope="row">27 <span data-i18n="month.dec">Dec</span></th>
+                  <td>IT-210 · <span data-i18n="course.netTitle">Computer Networks</span></td>
+                  <td>11:30</td>
+                  <td><span class="badge ok">Practical</span></td>
+                  <td>D1</td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr>
+                  <td colspan="5" data-i18n="sched.examsFoot">Results are published on the dashboard within five working days.</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col footer-brand">
+            <a class="brand" href="index.html">
+              <img src="images/logo.svg" alt="CampusHub logo">
+              <span>CampusHub<small data-i18n="brand.tagline">Student Portal</small></span>
+            </a>
+            <p data-i18n="footer.about">Your University. Your Journey. Your Future. A bilingual student portal built with HTML, CSS and vanilla JavaScript.</p>
+            <div class="social">
+              <a href="https://github.com/mohamed68-code" target="_blank" rel="noopener noreferrer" aria-label="CampusHub on GitHub">GH</a>
+              <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="CampusHub on LinkedIn">in</a>
+              <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="CampusHub on YouTube">YT</a>
+            </div>
+          </div>
+
+          <div class="footer-col">
+            <h4 data-i18n="footer.explore">Explore</h4>
+            <ul>
+              <li><a href="departments.html" data-i18n="nav.departments">Departments</a></li>
+              <li><a href="courses.html" data-i18n="nav.courses">Courses</a></li>
+              <li><a href="schedule.html" data-i18n="nav.schedule">Schedule</a></li>
+              <li><a href="student-life.html" data-i18n="nav.life">Student Life</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h5 data-i18n="footer.student">Student</h5>
+            <ul>
+              <li><a href="dashboard.html" data-i18n="nav.dashboard">Dashboard</a></li>
+              <li><a href="dashboard.html#gpa" data-i18n="footer.gpa">GPA calculator</a></li>
+              <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
+              <li><a href="student-life.html#events" data-i18n="footer.events">Events</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col newsletter-col">
+            <h6 data-i18n="footer.newsletter">Newsletter</h6>
+            <p class="small" data-i18n="footer.newsletterText">Campus news, deadlines and events — once a week, no spam.</p>
+            <form class="newsletter" id="newsletterForm" novalidate>
+              <label class="sr-only" for="newsletterEmail" data-i18n="footer.emailLabel">Email address</label>
+              <input type="email" id="newsletterEmail" name="newsletterEmail" placeholder="you@university.edu" required>
+              <button class="btn btn-sm" type="submit" data-i18n="footer.subscribe">Subscribe</button>
+            </form>
+            <p class="hint" data-i18n="footer.newsletterHint">Demo only — nothing is sent to a server.</p>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>© <span id="year">2026</span> CampusHub — <span data-i18n="footer.rights">All rights reserved.</span></span>
+          <nav aria-label="Footer navigation">
+            <a href="contact.html" data-i18n="footer.privacy">Privacy</a>
+            <a href="contact.html" data-i18n="footer.terms">Terms</a>
+            <a href="student-life.html" data-i18n="footer.accessibility">Accessibility</a>
+          </nav>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/assistant.js"></script>
+</body>
+</html>

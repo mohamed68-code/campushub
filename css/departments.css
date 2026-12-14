@@ -1,0 +1,188 @@
+/* ==========================================================================
+   CampusHub — departments.css
+   Page character: an academic directory. Wide numbered rows that alternate
+   sides, a sticky filter bar, and an advisor note beside the guidance list.
+   ========================================================================== */
+
+.dept-tools {
+  position: sticky;
+  top: var(--nav-h);
+  z-index: 60;
+  padding-block: var(--s-3);
+  background: var(--nav-bg);
+  backdrop-filter: blur(16px) saturate(150%);
+  border-block: 1px solid var(--border);
+}
+.dept-toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  flex-wrap: wrap;
+}
+.dept-count {
+  margin-inline-start: auto;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  color: var(--text-mute);
+  padding: 6px 12px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+/* ------------------------------- Directory rows ------------------------- */
+.dept-list { display: grid; gap: clamp(20px, 3vw, 40px); }
+
+.dept-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  align-items: stretch;
+  border-radius: var(--r-lg);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
+  overflow: hidden;
+  transition: transform var(--dur-3) var(--ease-out), box-shadow var(--dur-3) var(--ease), border-color var(--dur-2) var(--ease);
+}
+.dept-row:hover { box-shadow: var(--shadow-2); border-color: var(--border-strong); }
+.dept-row.is-hidden { display: none; }
+
+.dept-row:nth-child(even) .dept-row-media { order: 2; }
+
+.dept-row-media {
+  position: relative;
+  min-height: 320px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+.dept-row-media img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 1s var(--ease-out);
+}
+.dept-row:hover .dept-row-media img { transform: scale(1.05); }
+.dept-row-media::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(8, 9, 13, .6), transparent 65%);
+  pointer-events: none;
+}
+
+.dept-index {
+  position: absolute;
+  inset-block-start: 18px;
+  inset-inline-start: 22px;
+  z-index: 2;
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -.04em;
+  color: #fff;
+  opacity: .85;
+  text-shadow: 0 10px 30px rgba(0, 0, 0, .45);
+}
+.dept-media-tag {
+  position: absolute;
+  inset-block-end: 18px;
+  inset-inline-start: 22px;
+  z-index: 2;
+  padding: 6px 12px;
+  border-radius: var(--r-pill);
+  background: rgba(8, 9, 13, .55);
+  border: 1px solid rgba(255, 255, 255, .25);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.dept-row-body {
+  padding: clamp(24px, 3vw, 44px);
+  display: grid;
+  align-content: center;
+  gap: var(--s-3);
+}
+.dept-row-body h2 { font-size: clamp(1.5rem, 2.6vw, 2.1rem); }
+.dept-row-body > p { font-size: 15px; max-width: 52ch; }
+
+.dept-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-3);
+  margin-block: var(--s-2);
+  padding-block: var(--s-3);
+  border-block: 1px solid var(--border);
+}
+.dept-facts div { display: grid; gap: 2px; }
+.dept-facts b { font-size: 1.15rem; letter-spacing: -.02em; }
+.dept-facts span { font-size: 11.5px; color: var(--text-mute); font-weight: 600; }
+
+.dept-programs { display: flex; flex-wrap: wrap; gap: 7px; }
+.dept-programs span {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: var(--r-pill);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+}
+
+/* ------------------------------- Notes block ---------------------------- */
+.dept-notes {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: start;
+}
+.dept-aside {
+  position: relative;
+  border-color: var(--border-strong);
+}
+.dept-aside::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0; inset-inline: 0;
+  height: 3px;
+  background: var(--accent-grad);
+}
+.dept-aside .btn { justify-self: start; }
+
+/* --------------------------------- Modal facts -------------------------- */
+.modal-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-3);
+}
+.modal-facts div {
+  padding: var(--s-3);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+.modal-facts b { display: block; font-size: 13px; }
+.modal-facts span { font-size: 12px; color: var(--text-mute); }
+
+@media (max-width: 980px) {
+  .dept-row { grid-template-columns: 1fr; }
+  .dept-row:nth-child(even) .dept-row-media { order: 0; }
+  .dept-row-media { min-height: 220px; aspect-ratio: 16 / 9; }
+  .dept-notes { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 760px) {
+  .dept-tools { position: static; }
+  .dept-toolbar { gap: var(--s-3); }
+  .dept-count { margin-inline-start: 0; }
+  .dept-facts { grid-template-columns: 1fr 1fr; }
+  .modal-facts { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 560px) {
+  .dept-row-body { padding: var(--s-4); }
+  .dept-row-media { min-height: 180px; }
+}

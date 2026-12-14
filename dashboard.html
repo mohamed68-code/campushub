@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard — CampusHub</title>
+  <meta name="description" content="Your CampusHub student dashboard: enrolled courses, academic progress, notifications and a weighted GPA calculator.">
+  <meta name="author" content="Mohamed Esam, Nouredin Negm, Mahmoud Eldamaty, Mohamed Reda">
+  <meta name="theme-color" content="#08090D">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Dashboard — CampusHub">
+  <meta property="og:description" content="Your CampusHub student dashboard: enrolled courses, academic progress, notifications and a weighted GPA calculator.">
+  <meta property="og:image" content="images/og-cover.svg">
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+
+  <!-- theme.js and language.js run before the page paints so the stored theme and language never flash -->
+  <script src="js/theme.js"></script>
+  <script src="js/language.js"></script>
+</head>
+<body data-page="dashboard">
+  <div class="aurora" aria-hidden="true"></div>
+  <div class="grid-lines" aria-hidden="true"></div>
+  <canvas id="particles" aria-hidden="true"></canvas>
+
+  <div class="page-shell">
+    <header class="site-header">
+      <nav class="nav container" aria-label="Main navigation">
+        <a class="brand" href="index.html">
+          <img src="images/logo.svg" alt="CampusHub logo">
+          <span>CampusHub<small data-i18n="brand.tagline">Student Portal</small></span>
+        </a>
+
+        <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+          <li><a href="departments.html" data-i18n="nav.departments">Departments</a></li>
+          <li><a href="courses.html" data-i18n="nav.courses">Courses</a></li>
+          <li><a href="schedule.html" data-i18n="nav.schedule">Schedule</a></li>
+          <li><a href="student-life.html" data-i18n="nav.life">Student Life</a></li>
+          <li><a href="dashboard.html" data-i18n="nav.dashboard">Dashboard</a></li>
+          <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <button class="icon-btn" id="langToggle" type="button" aria-label="Switch language" data-tip="AR / EN">AR</button>
+          <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch theme" data-tip="Dark / Light">☾</button>
+          <a class="btn btn-sm nav-cta" href="dashboard.html" data-i18n="nav.myDashboard">My Dashboard</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <!-- ============================== PAGE HEAD ============================= -->
+      <section class="page-head">
+        <div class="container dash-head">
+          <div>
+            <nav class="crumbs" aria-label="Breadcrumb">
+              <a href="index.html" data-i18n="nav.home">Home</a>
+              <span aria-hidden="true">/</span>
+              <span data-i18n="nav.dashboard">Dashboard</span>
+            </nav>
+            <span class="eyebrow" data-i18n="dash.eyebrow">Student dashboard</span>
+            <h1><span data-i18n="dash.welcome">Welcome back,</span> <span class="gradient-text">Mohamed</span></h1>
+            <p data-i18n="dash.intro">Everything you have done on CampusHub in one screen: your enrolled courses, your progress, your notifications and the GPA calculator.</p>
+          </div>
+          <div class="row">
+            <a class="btn btn-sm" href="courses.html" data-i18n="common.browseCourses">Browse courses</a>
+            <a class="btn btn-sm btn-ghost" href="#gpa" data-i18n="dash.openGpa">GPA calculator</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== DASHBOARD ============================ -->
+      <section class="section tight">
+        <div class="container dash-grid">
+          <!-- ---------------------------- Sidebar ---------------------------- -->
+          <aside class="dash-side">
+            <div class="panel profile-panel">
+              <div class="profile">
+                <div class="avatar-lg">ME</div>
+                <div>
+                  <h2>Mohamed Esam</h2>
+                  <p class="small muted" data-i18n="dash.studentId">Student ID 2023-CS-0417</p>
+                </div>
+                <span class="badge accent" data-i18n="dash.level">Level 3 · Computer Science</span>
+              </div>
+              <dl class="profile-facts">
+                <div><dt data-i18n="dash.factDept">Department</dt><dd data-i18n="dept.csName">Computer Science</dd></div>
+                <div><dt data-i18n="dash.factSemester">Semester</dt><dd data-i18n="sched.semester">Semester 1</dd></div>
+                <div><dt data-i18n="dash.factAdvisor">Advisor</dt><dd>Dr. H. Mansour</dd></div>
+                <div><dt data-i18n="dash.factStatus">Status</dt><dd><span class="badge ok" data-i18n="dash.active">Active</span></dd></div>
+              </dl>
+              <div class="panel-body" style="padding-block-start:0;">
+                <a class="btn btn-sm btn-soft btn-block" href="contact.html" data-i18n="common.talkToUs">Talk to an advisor</a>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head"><h3 data-i18n="dash.notifications">Notifications</h3><span class="badge" id="notifCount">3</span></div>
+              <div class="panel-body notif">
+                <div class="notif-item unread">
+                  <span class="notif-icon" aria-hidden="true">📌</span>
+                  <p data-i18n="dash.notif1">Midterm timetable published — check the schedule page.</p>
+                  <time datetime="2026-12-13" data-i18n="dash.notif1Time">Yesterday</time>
+                </div>
+                <div class="notif-item unread">
+                  <span class="notif-icon" aria-hidden="true">🎓</span>
+                  <p data-i18n="dash.notif2">Course enrolment closes on 20 December.</p>
+                  <time datetime="2026-12-12" data-i18n="dash.notif2Time">2 days ago</time>
+                </div>
+                <div class="notif-item unread">
+                  <span class="notif-icon" aria-hidden="true">💬</span>
+                  <p data-i18n="dash.notif3">Your advisor replied to your progress question.</p>
+                  <time datetime="2026-12-11" data-i18n="dash.notif3Time">3 days ago</time>
+                </div>
+                <div class="notif-item">
+                  <span class="notif-icon" aria-hidden="true">🏆</span>
+                  <p data-i18n="dash.notif4">Hackathon registration is open.</p>
+                  <time datetime="2026-12-09" data-i18n="dash.notif4Time">Last week</time>
+                </div>
+              </div>
+            </div>
+          </aside>
+
+          <!-- ----------------------------- Main ----------------------------- -->
+          <div class="dash-main">
+            <div class="stat-grid">
+              <div class="stat-card">
+                <b id="statCourses">0</b>
+                <span data-i18n="dash.statCourses">Enrolled courses</span>
+              </div>
+              <div class="stat-card">
+                <b id="statCredits">0</b>
+                <span data-i18n="dash.statCredits">Credit hours</span>
+              </div>
+              <div class="stat-card">
+                <b id="statGpa">3.62</b>
+                <span data-i18n="dash.statGpa">Current GPA</span>
+              </div>
+              <div class="stat-card">
+                <b>78<span class="small">/132</span></b>
+                <span data-i18n="dash.statProgress">Credits completed</span>
+              </div>
+            </div>
+
+            <!-- Enrolled courses -->
+            <div class="panel">
+              <div class="panel-head">
+                <h3 data-i18n="dash.enrolledTitle">Your enrolled courses</h3>
+                <a class="link-inline small" href="courses.html" data-i18n="dash.addCourses">Add a course</a>
+              </div>
+              <div class="panel-body">
+                <div class="enrolled-list" id="enrolledList"></div>
+                <div class="empty-state" id="enrolledEmpty">
+                  <span class="empty-icon" aria-hidden="true">📚</span>
+                  <h4 data-i18n="dash.emptyTitle">No courses yet</h4>
+                  <p data-i18n="dash.emptyText">Open the course catalog and press Enroll on any course. It will appear here straight away.</p>
+                  <a class="btn btn-sm" href="courses.html" data-i18n="common.exploreCourses">Explore courses</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Academic progress -->
+            <div class="panel">
+              <div class="panel-head"><h3 data-i18n="dash.progressTitle">Academic progress</h3></div>
+              <div class="panel-body">
+                <div class="progress">
+                  <div class="progress-head"><span data-i18n="dash.progressCredits">Credits completed</span><span>78 / 132</span></div>
+                  <div class="progress-track"><div class="progress-bar" data-progress="59"></div></div>
+                </div>
+                <div class="progress">
+                  <div class="progress-head"><span data-i18n="dash.progressSemester">Semester 1 progress</span><span>11 / 16</span></div>
+                  <div class="progress-track"><div class="progress-bar" data-progress="69"></div></div>
+                </div>
+                <div class="progress">
+                  <div class="progress-head"><span data-i18n="dash.progressAttendance">Attendance</span><span>92%</span></div>
+                  <div class="progress-track"><div class="progress-bar" data-progress="92"></div></div>
+                </div>
+                <div class="progress">
+                  <div class="progress-head"><span data-i18n="dash.progressAssignments">Assignments submitted</span><span>14 / 16</span></div>
+                  <div class="progress-track"><div class="progress-bar" data-progress="88"></div></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- GPA calculator -->
+            <div class="panel" id="gpa">
+              <div class="panel-head">
+                <h3 data-i18n="dash.gpaTitle">GPA calculator</h3>
+                <span class="badge" data-i18n="dash.gpaScale">4.0 scale</span>
+              </div>
+              <div class="panel-body">
+                <p class="small" data-i18n="dash.gpaIntro">Add each course with its credit hours and the grade you expect. The weighted GPA is calculated with the formula below and saved on this device.</p>
+                <code class="gpa-formula">GPA = Σ (credit hours × grade points) ÷ Σ (credit hours)</code>
+
+                <div class="gpa-rows" id="gpaRows">
+                  <div class="gpa-row is-head">
+                    <span data-i18n="dash.gpaCourse">Course</span>
+                    <span data-i18n="dash.gpaCredits">Credits</span>
+                    <span data-i18n="dash.gpaGrade">Grade</span>
+                    <span></span>
+                  </div>
+                </div>
+
+                <div class="row">
+                  <button class="btn btn-sm btn-soft" type="button" id="gpaAdd" data-i18n="dash.gpaAdd">+ Add course</button>
+                  <button class="btn btn-sm" type="button" id="gpaCalc" data-i18n="dash.gpaCalc">Calculate GPA</button>
+                  <button class="btn btn-sm btn-ghost" type="button" id="gpaSave" data-i18n="dash.gpaSave">Save</button>
+                  <button class="btn btn-sm btn-ghost" type="button" id="gpaReset" data-i18n="dash.gpaReset">Reset</button>
+                </div>
+
+                <div class="gpa-result" id="gpaResult" aria-live="polite">
+                  <div><b id="gpaValue">—</b><span data-i18n="dash.gpaResultGpa">Weighted GPA</span></div>
+                  <div><b id="gpaCredits">0</b><span data-i18n="dash.gpaResultCredits">Total credits</span></div>
+                  <div><b id="gpaCourses">0</b><span data-i18n="dash.gpaResultCourses">Courses counted</span></div>
+                  <div><b id="gpaStanding">—</b><span data-i18n="dash.gpaResultStanding">Standing</span></div>
+                </div>
+                <p class="hint" data-i18n="dash.gpaNote">The grading scale below is illustrative and configurable — change the point values in <code>js/dashboard.js</code> to match your faculty's official scale.</p>
+
+                <details class="scale-details">
+                  <summary data-i18n="dash.gpaScaleTitle">View the grading scale used</summary>
+                  <table class="scale-table">
+                    <thead>
+                      <tr>
+                        <th data-i18n="dash.gpaGrade">Grade</th>
+                        <th>A</th><th>A−</th><th>B+</th><th>B</th><th>B−</th><th>C+</th><th>C</th><th>D</th><th>F</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <th data-i18n="dash.gpaPoints">Points</th>
+                        <td>4.0</td><td>3.7</td><td>3.3</td><td>3.0</td><td>2.7</td><td>2.3</td><td>2.0</td><td>1.0</td><td>0.0</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </details>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col footer-brand">
+            <a class="brand" href="index.html">
+              <img src="images/logo.svg" alt="CampusHub logo">
+              <span>CampusHub<small data-i18n="brand.tagline">Student Portal</small></span>
+            </a>
+            <p data-i18n="footer.about">Your University. Your Journey. Your Future. A bilingual student portal built with HTML, CSS and vanilla JavaScript.</p>
+            <div class="social">
+              <a href="https://github.com/mohamed68-code" target="_blank" rel="noopener noreferrer" aria-label="CampusHub on GitHub">GH</a>
+              <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="CampusHub on LinkedIn">in</a>
+              <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="CampusHub on YouTube">YT</a>
+            </div>
+          </div>
+
+          <div class="footer-col">
+            <h4 data-i18n="footer.explore">Explore</h4>
+            <ul>
+              <li><a href="departments.html" data-i18n="nav.departments">Departments</a></li>
+              <li><a href="courses.html" data-i18n="nav.courses">Courses</a></li>
+              <li><a href="schedule.html" data-i18n="nav.schedule">Schedule</a></li>
+              <li><a href="student-life.html" data-i18n="nav.life">Student Life</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h5 data-i18n="footer.student">Student</h5>
+            <ul>
+              <li><a href="dashboard.html" data-i18n="nav.dashboard">Dashboard</a></li>
+              <li><a href="dashboard.html#gpa" data-i18n="footer.gpa">GPA calculator</a></li>
+              <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
+              <li><a href="student-life.html#events" data-i18n="footer.events">Events</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col newsletter-col">
+            <h6 data-i18n="footer.newsletter">Newsletter</h6>
+            <p class="small" data-i18n="footer.newsletterText">Campus news, deadlines and events — once a week, no spam.</p>
+            <form class="newsletter" id="newsletterForm" novalidate>
+              <label class="sr-only" for="newsletterEmail" data-i18n="footer.emailLabel">Email address</label>
+              <input type="email" id="newsletterEmail" name="newsletterEmail" placeholder="you@university.edu" required>
+              <button class="btn btn-sm" type="submit" data-i18n="footer.subscribe">Subscribe</button>
+            </form>
+            <p class="hint" data-i18n="footer.newsletterHint">Demo only — nothing is sent to a server.</p>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>© <span id="year">2026</span> CampusHub — <span data-i18n="footer.rights">All rights reserved.</span></span>
+          <nav aria-label="Footer navigation">
+            <a href="contact.html" data-i18n="footer.privacy">Privacy</a>
+            <a href="contact.html" data-i18n="footer.terms">Terms</a>
+            <a href="student-life.html" data-i18n="footer.accessibility">Accessibility</a>
+          </nav>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/courses.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/assistant.js"></script>
+</body>
+</html>

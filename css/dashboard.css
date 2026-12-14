@@ -1,0 +1,151 @@
+/* ==========================================================================
+   CampusHub — dashboard.css
+   Page character: a dashboard. A sticky personal column on one side, a stack
+   of widgets on the other, with the GPA calculator as the main tool.
+   ========================================================================== */
+
+.dash-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--s-5);
+  flex-wrap: wrap;
+}
+.dash-head h1 { font-size: clamp(1.9rem, 3.6vw, 2.9rem); }
+
+.dash-side {
+  display: grid;
+  gap: var(--s-4);
+  position: sticky;
+  top: calc(var(--nav-h) + 16px);
+}
+.dash-main { display: grid; gap: var(--s-4); }
+
+/* ------------------------------- Profile -------------------------------- */
+.profile-panel .profile { padding-block-end: var(--s-3); }
+.profile-panel h2 { font-size: 1.15rem; }
+.profile-facts { padding: 0 var(--s-5) var(--s-4); margin: 0; display: grid; gap: 0; }
+.profile-facts div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  padding: 9px 0;
+  border-block-end: 1px dashed var(--border);
+  font-size: 13px;
+}
+.profile-facts div:last-child { border-block-end: 0; }
+.profile-facts dt { color: var(--text-mute); }
+.profile-facts dd { margin: 0; font-weight: 700; text-align: end; }
+
+/* ------------------------------- Stat cards ------------------------------ */
+.dash-main .stat-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.dash-main .stat-card {
+  position: relative;
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
+  padding: var(--s-4) var(--s-4) var(--s-4);
+}
+.dash-main .stat-card::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0; inset-inline: 0;
+  height: 3px;
+  background: var(--accent-grad);
+  opacity: .9;
+}
+.dash-main .stat-card b {
+  font-size: 1.75rem;
+  background: var(--accent-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+.dash-main .stat-card b .small { font-size: .8rem; color: var(--text-mute); -webkit-text-fill-color: var(--text-mute); }
+
+/* ------------------------------- Widgets -------------------------------- */
+.dash-main .panel-head h3 { letter-spacing: -.01em; }
+.dash-main .panel-body { gap: var(--s-3); }
+
+.enrolled-list { gap: 8px; }
+.enrolled-item {
+  grid-template-columns: 1fr auto auto;
+  background: var(--surface-2);
+}
+.enrolled-item .course-credit {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-dim);
+  padding: 4px 10px;
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+/* --------------------------------- GPA ---------------------------------- */
+.gpa-formula {
+  display: block;
+  padding: 10px 14px;
+  font-size: 12.5px;
+  background: var(--surface-2);
+  border-style: dashed;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+.gpa-row { transition: background-color var(--dur-2) var(--ease); }
+.gpa-row:not(.is-head) { padding: 8px; border-radius: var(--r-sm); background: var(--surface-2); border: 1px solid var(--border); }
+.gpa-row .input.invalid, .gpa-row .select.invalid { border-color: var(--err); box-shadow: 0 0 0 3px var(--err-soft); }
+.gpa-result { margin-block-start: var(--s-2); }
+.gpa-result b { background: none; -webkit-text-fill-color: currentColor; }
+
+.scale-details {
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  padding: var(--s-3) var(--s-4);
+  background: var(--surface-2);
+}
+.scale-details summary {
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-dim);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.scale-details summary::-webkit-details-marker { display: none; }
+.scale-details summary::before {
+  content: "▸";
+  color: var(--purple);
+  transition: transform var(--dur-2) var(--ease);
+}
+.scale-details[open] summary::before { transform: rotate(90deg); }
+.scale-details .scale-table { margin-block-start: var(--s-3); background: var(--surface); }
+
+@media (max-width: 1180px) {
+  .dash-main .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 980px) {
+  .dash-side { position: static; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); align-items: start; }
+}
+
+@media (max-width: 760px) {
+  .dash-main .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gpa-row:not(.is-head) { grid-template-columns: 1fr 1fr; }
+  .gpa-row .remove-row { grid-column: 2; justify-self: end; }
+  .enrolled-item { grid-template-columns: 1fr auto; }
+  .enrolled-item .drop { grid-column: 2; }
+}
+
+@media (max-width: 480px) {
+  .dash-main .stat-grid { grid-template-columns: 1fr 1fr; }
+  .dash-main .stat-card b { font-size: 1.45rem; }
+  .profile-facts div { font-size: 12.5px; }
+}
