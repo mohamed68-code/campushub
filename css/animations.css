@@ -421,6 +421,19 @@ body.cursor-active .cursor-ring.is-hot {
   transition: transform var(--dur-2) var(--ease);
 }
 .assistant-fab:hover { transform: scale(1.06); }
+/* On phones the orb stays out of the hero so it never covers the paragraph;
+   main.js reveals it once the visitor has scrolled past the first screen. */
+@media (max-width: 760px) {
+  .assistant-fab {
+    width: 52px;
+    height: 52px;
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(.8);
+    transition: opacity .3s var(--ease), transform .3s var(--ease);
+  }
+  .assistant-fab.is-visible { opacity: 1; pointer-events: auto; transform: none; }
+}
 .assistant-fab .fab-orb {
   width: 22px; height: 22px;
   border-radius: 50%;

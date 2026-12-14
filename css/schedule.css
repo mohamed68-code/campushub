@@ -46,8 +46,25 @@
 .sched-bar h2 { font-size: clamp(1.2rem, 2vw, 1.5rem); }
 
 /* ------------------------------- Timetable ------------------------------ */
-.timetable { min-width: 800px; }
-.timetable .time-col { width: 132px; }
+/* At desktop the grid fits inside its card; below 1080px it scrolls inside
+   the wrapper, whose scrollbar is styled so it is obviously there. */
+.timetable { min-width: 0; width: 100%; table-layout: fixed; }
+.timetable .time-col { width: 104px; }
+.timetable thead th[data-day] { width: auto; }
+.table-wrap { scrollbar-gutter: stable; }
+.table-wrap::-webkit-scrollbar { height: 10px; }
+.table-wrap::-webkit-scrollbar-track { background: var(--surface-2); border-radius: 99px; }
+.table-wrap::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
+.table-wrap::-webkit-scrollbar-thumb:hover { background: var(--purple); }
+.table-scroll-hint {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  margin-block-start: 8px;
+  font-size: 12px;
+  color: var(--text-mute);
+  font-weight: 600;
+}
 .timetable .days-col { text-align: center; letter-spacing: .16em; }
 .timetable thead th[data-day] { text-align: center; }
 .timetable tbody th {
@@ -61,7 +78,8 @@
   z-index: 2;
   background: var(--surface-2);
 }
-.timetable td { height: 74px; padding: 10px 12px; }
+.timetable td { height: 74px; padding: 8px 10px; }
+.timetable td .slot b { font-size: 12.5px; }
 .timetable td .slot .room { display: block; white-space: nowrap; font-size: 11.5px; color: var(--text-mute); }
 
 .timetable td .slot b { font-size: 13px; display: block; }
@@ -115,6 +133,8 @@
 .exams tbody tr:hover td { background: var(--row-hover); }
 
 @media (max-width: 1080px) {
+  .timetable { min-width: 760px; table-layout: auto; }
+  .table-scroll-hint { display: flex; }
   .sched-layout { grid-template-columns: 1fr; }
   .sched-side { position: static; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
 }

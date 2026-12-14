@@ -667,6 +667,19 @@
     wireNewsletter();
     wireSchedule();
 
+    // Phone: the assistant orb only appears once the hero is scrolled away.
+    var fab = document.querySelector('.assistant-fab');
+    if (fab) {
+      var narrow = window.matchMedia('(max-width: 760px)');
+      var syncFab = function () {
+        if (!narrow.matches) { fab.classList.add('is-visible'); return; }
+        fab.classList.toggle('is-visible', window.scrollY > window.innerHeight * 0.7);
+      };
+      syncFab();
+      window.addEventListener('scroll', syncFab, { passive: true });
+      window.addEventListener('resize', syncFab);
+    }
+
     var year = document.getElementById('year');
     if (year) { year.textContent = String(new Date().getFullYear()); }
   }
